@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-26T23:24:54.932Z",
+  "browser": "Chrome headless (local file://)",
+  "results": [
+    {
+      "name": "Local preview / automatic demo",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "names": [
+          "Lucifer"
+        ],
+        "protocol": "file:",
+        "parts": 42,
+        "firstPropAt": 15.29305668842135
+      }
+    },
+    {
+      "name": "Props / complete scenes, hand contacts, head support and both directions",
+      "pass": true,
+      "detail": [
+        {
+          "type": "mug",
+          "direction": 1,
+          "frames": 507,
+          "held": 198,
+          "contactPx": 0.007,
+          "supportPx": 0.002,
+          "speech": true
+        },
+        {
+          "type": "button",
+          "direction": 1,
+          "frames": 429,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.005,
+          "speech": true
+        },
+        {
+          "type": "pillow",
+          "direction": 1,
+          "frames": 756,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.004,
+          "speech": true
+        },
+        {
+          "type": "mug",
+          "direction": -1,
+          "frames": 482,
+          "held": 198,
+          "contactPx": 0.007,
+          "supportPx": 0.002,
+          "speech": true
+        },
+        {
+          "type": "button",
+          "direction": -1,
+          "frames": 434,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.005,
+          "speech": true
+        },
+        {
+          "type": "pillow",
+          "direction": -1,
+          "frames": 774,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.004,
+          "speech": true
+        }
+      ]
+    },
+    {
+      "name": "Props / interruptions, cleanup, pause, resize and reduced motion",
+      "pass": true,
+      "detail": {
+        "interruptions": [
+          "message",
+          "jump",
+          "event",
+          "disable",
+          "remove",
+          "clear"
+        ],
+        "frozen": true,
+        "resized": true,
+        "smallCancelled": true,
+        "rejected": true,
+        "before": 330,
+        "after": 330
+      }
+    },
+    {
+      "name": "Props / automatic spacing, API validation and preview controls",
+      "pass": true,
+      "detail": {
+        "invalid": true,
+        "busy": true,
+        "first": "button",
+        "second": "pillow",
+        "interval": 49.11070438639598,
+        "disabled": true,
+        "panel": true
+      }
+    },
+    {
+      "name": "Props / visual snapshots",
+      "pass": true,
+      "detail": "mug / button / pillow at 180 px"
+    },
+    {
+      "name": "Props / default size at both edges, initial interval and hidden scene",
+      "pass": true,
+      "detail": {
+        "edges": [
+          {
+            "edge": "left",
+            "type": "mug",
+            "chosen": 1
+          },
+          {
+            "edge": "left",
+            "type": "button",
+            "chosen": 1
+          },
+          {
+            "edge": "left",
+            "type": "pillow",
+            "chosen": 1
+          },
+          {
+            "edge": "right",
+            "type": "mug",
+            "chosen": -1
+          },
+          {
+            "edge": "right",
+            "type": "button",
+            "chosen": -1
+          },
+          {
+            "edge": "right",
+            "type": "pillow",
+            "chosen": -1
+          }
+        ],
+        "hidden": true,
+        "t": 251.4165000000922,
+        "age": 4.000000000003183
+      }
+    },
+    {
+      "name": "Transparent overlay / local resources / no controls",
+      "pass": true,
+      "detail": {
+        "background": "rgba(0, 0, 0, 0)",
+        "count": 1,
+        "controls": 0,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Vector contact sheet / unique SVG ids",
+      "pass": true,
+      "detail": {
+        "rows": 14,
+        "poses": 92,
+        "unique": true
+      }
+    },
+    {
+      "name": "No JS exceptions / no external page requests",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "errors": []
+}

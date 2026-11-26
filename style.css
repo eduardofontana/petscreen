@@ -1,0 +1,17 @@
+:root { color-scheme: dark; font-family: 'Segoe UI', Arial, sans-serif; --ink: #f1f2ed; --muted: #969e9a; --panel: #1b211f; --line: #333b35; --accent: #d8f793; --ease-out: cubic-bezier(.23,1,.32,1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.overlay { background: transparent !important; overflow: hidden; width: 100vw; height: 100vh; }
+.overlay #mascot-stage { width: 100%; height: 100%; pointer-events: none; }
+#mascot-stage { position: relative; overflow: hidden; isolation: isolate; }
+.mascot { position: absolute; left: 0; top: 0; pointer-events: none; }
+.mascot-art, .mascot-svg { width: 100%; height: 100%; display: block; }
+.mascot-svg { overflow: visible; }
+.mascot-name { position: absolute; color: var(--identity); text-align: center; font-weight: 650; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000, 1px 0 2px #000, -1px 0 2px #000; }
+.speech-bubble { position: absolute; padding: 9px 12px; border: 1px solid #ffffff30; border-radius: 12px 12px 12px 3px; background: #171b1bf2; color: #fafafa; box-shadow: 0 3px 12px #0003; font: 12px/1.4 'Segoe UI', sans-serif; overflow-wrap: anywhere; white-space: pre-wrap; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms; }
+.speech-bubble::after { content: ''; position: absolute; top: 100%; left: var(--tip-left, 50%); border: 5px solid transparent; border-top-color: #171b1bf2; }
+.speech-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.speech-bubble.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.particle { position: absolute; width: 4px; height: 7px; border-radius: 1px; pointer-events: none; z-index: 300; }
+.prop-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .speech-bubble { transform: none; transition: opacity 120ms linear; } }

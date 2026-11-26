@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-26T23:25:21.507Z",
+  "browser": "Chrome headless (local file://)",
+  "results": [
+    {
+      "name": "Local preview / automatic demo",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "names": [
+          "Lucifer"
+        ],
+        "protocol": "file:",
+        "parts": 42,
+        "firstPropAt": 19.36368317506504
+      }
+    },
+    {
+      "name": "Transparent overlay / local resources / no controls",
+      "pass": true,
+      "detail": {
+        "background": "rgba(0, 0, 0, 0)",
+        "count": 1,
+        "controls": 0,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Vector contact sheet / unique SVG ids",
+      "pass": true,
+      "detail": {
+        "rows": 14,
+        "poses": 92,
+        "unique": true
+      }
+    },
+    {
+      "name": "No JS exceptions / no external page requests",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "errors": []
+}

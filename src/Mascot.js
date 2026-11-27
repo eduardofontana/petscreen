@@ -24,6 +24,7 @@
       this.nameElement = U.element('div', 'mascot-name', this.element); this.nameElement.textContent = U.text(username, 22); this.nameElement.title = username;
       this.bubble = U.element('div', 'speech-bubble', this.element); this.bubble.setAttribute('role', 'status');
       this.speechText = U.element('span', 'speech-text', this.bubble);
+      this.reactions = new MascotReaction(this);
       this.animation = new AnimationController(this.seed); this.animation.setState('spawning');
       this.setColor(this.color); this.setAccessory(options.accessory || 'none');
     }
@@ -31,9 +32,10 @@
     setColor(color) { this.color = color; this.element.style.setProperty('--identity', color); return true; }
     setAccessory(accessory) { if (!['none', 'crown', 'halo', 'bow'].includes(accessory)) return false; this.accessory = accessory; this.rig.setAccessory(accessory, this.color); return true; }
     setState(state, duration) {
-      if (this.isRemoved || this.state === 'despawning' || !MascotAnimations[state]) return false;
+      if (this.isRemoved || this.state === 'despawning' || typeof state !== 'string' || !Object.hasOwn(MascotAnimations, state)) return false;
       if (state === 'jumping' && !this.grounded) return false;
       if (!this.grounded && state !== 'flying' && state !== 'jumping') { this.afterLanding = { state, duration }; return true; }
+      const changed = this.state !== state;
       this.state = state; this.stateStart = this.manager.time;
       this.stateUntil = duration === Infinity ? Infinity : this.manager.time + (duration === undefined ? 3 : duration);
       this.animation.setState(state); this.followTarget = null;
@@ -41,18 +43,23 @@
       if (!['sleeping', 'sitting', 'idle'].includes(state)) this.lastActivity = this.manager.time;
       if (state === 'jumping') this.jumpPending = true;
       if (state === 'flying') this.grounded = false;
+      if (changed && !this.manager.props.owns(this) && ['confused', 'laughing'].includes(state) && Math.random() < .35) this.reactions.show(state === 'confused' ? '❓' : '😂', 'behavior');
       return true;
     }
     remove() {
       if (this.state === 'despawning') return;
       this.manager.props.cancelFor(this, 'removed');
-      this.queue.length = 0; this.message = ''; this.bubble.classList.remove('visible');
+      this.reactions.clear();
+      this.queue.length = 0; this.hideMessage();
       this.state = 'despawning'; this.stateUntil = this.manager.time + .65; this.animation.setState('despawning');
     }
     say(message) {
-      if (this.state === 'despawning' || this.queue.length >= this.manager.config.CHAT_QUEUE_LIMIT) return false;
+      if (typeof message !== 'string' || this.state === 'despawning' || this.queue.length >= this.manager.config.CHAT_QUEUE_LIMIT) return false;
+      const text = U.text(message, this.manager.config.CHAT_MAX_LENGTH);
+      if (!text.trim()) return false;
       this.manager.props.cancelFor(this, 'message');
-      this.queue.push(U.text(message, this.manager.config.CHAT_MAX_LENGTH)); return true;
+      this.reactions.clear('prop');
+      this.queue.push(text); return true;
     }
     showMessage(message, duration, animate, source) {
       this.message = message; this.messageSource = source || 'chat';
@@ -61,11 +68,15 @@
       if (animate) this.setState('talking', duration);
       this.lastActivity = this.manager.time;
     }
+    hideMessage() {
+      this.message = ''; this.messageSource = ''; this.speechText.textContent = '';
+      this.bubble.title = ''; this.bubbleMeasureText = null; this.bubble.classList.remove('visible');
+    }
     update(dt) {
       const m = this.manager, now = m.time, c = m.config;
       this.interacting = now < (this.interactionUntil || 0);
       if (this.state === 'despawning' && now >= this.stateUntil) { m.dispose(this); return; }
-      if (this.message && now >= this.chatUntil) { this.message = ''; this.interacting = false; this.chatReady = now + c.CHAT_COOLDOWN / 1000; this.bubble.classList.remove('visible'); }
+      if (this.message && now >= this.chatUntil) { this.hideMessage(); this.interacting = false; this.chatReady = now + c.CHAT_COOLDOWN / 1000; }
       if (this.queue.length && !this.message && now >= this.chatReady && this.state !== 'spawning' && this.state !== 'despawning') {
         const message = this.queue.shift();
         this.showMessage(message, U.clamp(2 + Array.from(message).length * .055, 2, 9), true, 'chat');
@@ -119,10 +130,10 @@
       this.art.style.filter = glow > 0 ? 'drop-shadow(0 0 ' + (2 + glow * 5) + 'px rgba(' + rgb.join(',') + ',' + (glow * .75).toFixed(2) + '))' : 'none';
       const show = c.SHOW_NAMES && (c.NAMES_MODE === 'always' || !!this.message || this.interacting);
       this.nameElement.style.display = show ? '' : 'none'; this.nameElement.style.fontSize = U.clamp(size * .115, 10, 14) + 'px';
-      this.bubble.style.bottom = '86%';
+      this.reactions.render();
       this.rig.setDebug(c.DEBUG_MODE);
     }
-    destroy() { this.isRemoved = true; this.queue.length = 0; this.followTarget = null; this.rig.destroy(); this.element.remove(); }
+    destroy() { this.isRemoved = true; this.queue.length = 0; this.followTarget = null; this.reactions.clear(); this.rig.destroy(); this.element.remove(); }
   }
   window.Mascot = Mascot;
 }());

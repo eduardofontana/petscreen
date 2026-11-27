@@ -73,6 +73,10 @@ h2 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: -.3px; }
 .prop-actions span { display: block; color: #91a086; font-size: 10px; line-height: 1.5; margin-top: 6px; }
 .props-footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 17px; }
 .props-footer .toggle-line, .props-footer .hint { margin: 0; }
+.reaction-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+.reaction-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+.reaction-buttons button { width: 36px; height: 36px; padding: 0; border: 1px solid #3c4937; border-radius: 7px; background: #222c23; font: 21px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; }
+@media (hover:hover) and (pointer:fine) { .reaction-buttons button:hover { background: #33412b; border-color: #6c7f59; } }
 @media (hover:hover) and (pointer:fine) { .prop-actions button:hover { background: #33412b; border-color: #6c7f59; } }
 @media (max-width:720px) { .prop-actions { grid-template-columns: 1fr; }.props-footer { align-items: flex-start; flex-direction: column; } }
 .inspector-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; margin-top: 20px; }

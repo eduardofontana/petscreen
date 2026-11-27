@@ -100,12 +100,16 @@
         } else if (scene.age > 5) this.cancel('unreachable');
       } else if (scene.phase === 'acting') {
         const spec = specs[scene.type];
+        if (!scene.reacted && scene.age >= (scene.type === 'mug' ? 3 : scene.type === 'button' ? 1.6 : 2.8)) {
+          scene.reacted = true; a.reactions.show(scene.type === 'mug' ? '🙄' : scene.type === 'button' ? '😈' : '😴', 'prop');
+        }
         if (!scene.said && scene.age >= spec.speechAt) {
           scene.said = true; a.showMessage(spec.phrase, 2.7, false, 'prop');
         }
         if (scene.age >= spec.duration) {
           this.clearSpeech(a); scene.phase = 'leaving'; scene.phaseAt = now; scene.age = 0;
           a.direction = -scene.direction; a.setState('walking', .9);
+          if (scene.type === 'button') a.reactions.show('😇', 'prop');
         }
       } else if (scene.age >= .9) this.cancel('complete');
     }
@@ -204,12 +208,13 @@
     }
     clearSpeech(a) {
       if (a.messageSource !== 'prop') return;
-      a.message = ''; a.messageSource = ''; a.bubble.classList.remove('visible'); a.speechText.textContent = ''; a.bubble.title = '';
+      a.hideMessage();
     }
     cancelFor(a, reason) { if (this.owns(a)) this.cancel(reason); }
     cancel(reason) {
       const scene = this.active; if (!scene) return;
       this.active = null; scene.group.remove(); scene.svg.remove(); this.clearSpeech(scene.owner); this.schedule();
+      if (reason !== 'complete') scene.owner.reactions.clear('prop');
       const a = scene.owner; a.interactionUntil = 0; a.interacting = false;
       if (!a.isRemoved && a.state !== 'despawning') {
         a.setState('idle', .7); a.animation.from = Object.assign({}, a.animation.pose); a.animation.blend = 0; a.nextDecision = this.manager.time + 1;

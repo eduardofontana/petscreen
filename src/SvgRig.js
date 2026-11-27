@@ -77,6 +77,7 @@
       if (socket === 'frontHand') return matrix.translate(2, -48).rotate(p.armR).translate(0, 28).rotate(p.elbowR).translate(0, 28).rotate(p.handR).translate(4, 4);
       if (socket === 'mouth') return matrix.translate(-5, -78).rotate(p.head).translate(33, 27);
       if (socket === 'headRest') return matrix.translate(-5, -78).rotate(p.head).translate(42, 22);
+      if (socket === 'headRoot') return matrix.translate(-5, -78).rotate(p.head);
       throw new Error('Unknown rig socket: ' + socket);
     }
     getSocketTransform(socket) { return SvgRig.socketMatrix(this.lastPose || SvgRig.rest(), this.lastDirection || 1, socket); }

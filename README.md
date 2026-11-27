@@ -4,6 +4,32 @@ Um pequeno elenco de demônios vetoriais que habita o rodapé da transmissão. C
 
 **Abra `preview.html` para experimentar. Use `index.html` no OBS.** Nenhuma instalação, conexão, conta, servidor, Python, npm ou compilação é necessária para usar o projeto. O modo demonstrativo inicia somente com Lucifer, e a configuração padrão limita a tela a um mascote.
 
+O nome abaixo do personagem fica **oculto por padrão**, inclusive depois de restaurar os ajustes. O identificador Lucifer continua disponível no seletor do preview e na API. Se quiser mostrar o nome novamente, ative **Nomes dos espectadores** ou `SHOW_NAMES`.
+
+## Segurança e memória
+
+Consulte [a revisão de segurança](SECURITY-REVIEW.md) para problemas corrigidos, testes de injeção, limites de mensagens e verificações de limpeza/heap. As páginas aceitam scripts locais e bloqueiam conexões por CSP; futuras integrações de rede precisarão ajustar essa política de forma explícita. Mensagens expiradas são apagadas do conteúdo e do título dos balões.
+
+## Reações com emojis
+
+Emojis aparecem por dois segundos acima da cabeça, acompanhando as poses e sem espelhar quando o mascote vira. São reações do próprio personagem, que continua sendo desenhado em SVG. Somente uma reação fica ativa por mascote; outra reação substitui a anterior.
+
+- Caneca vazia: 🙄 junto da frase sarcástica.
+- Botão vermelho: 😈 ao apertar e 😇 ao se afastar.
+- Almofada: 😴 durante o descanso.
+- Entradas em confusão e risada podem mostrar ❓ e 😂, com probabilidade de 35% e cooldown de 12 s para reações espontâneas.
+
+O preview tem sete botões de reação e a opção **Reações com emojis**, independente de nomes e balões. A API aceita somente este conjunto: 🙄, 😈, 😇, 😴, 💤, ❓ e 😂.
+
+```javascript
+mascots.react('Lucifer', '😈'); // true se a reação foi aceita
+mascots.setConfig({ SHOW_REACTIONS: false });
+```
+
+`react(username, emoji)` retorna `false` para usuário ausente, emoji não suportado, mascote saindo ou reações desligadas. Não interrompe a física nem a fala. Os emojis são texto Unicode com fontes do sistema; a aparência pode variar entre sistemas, sem downloads ou imagens externas.
+
+Os balões reservam espaço para a reação e ajustam a posição conforme a cabeça se move. Se faltar espaço seguro acima dela, a reação fica oculta enquanto seu tempo continua. Pausa e fonte oculta congelam esse tempo. Com movimento reduzido, a reação usa somente opacidade, acompanhando a cabeça sem flutuação adicional. Interromper uma cena de prop limpa sua reação; a reação de inocência do botão pode terminar seus dois segundos após o encerramento normal da cena.
+
 ## Pequenos objetos, péssimas ideias
 
 Um objeto por vez aparece ocasionalmente no chão. O Lucifer se aproxima, interage e depois segue a vida. Tudo usa SVG e animação procedural, sem IA ou áudio:
@@ -60,6 +86,7 @@ Um único `requestAnimationFrame` atualiza todos os personagens. As poses são f
 | `src/Mascot.js`, `src/MascotManager.js`, `src/BehaviorController.js` | Espectadores, física, filas, eventos, personalidades e encontros |
 | `src/Utils.js`, `src/PlatformAdapter.js` | Validação, cor por hash, comandos e interface de integração |
 | `src/PropController.js` | Objetos SVG, agendamento e cenas com contato nas mãos/cabeça; atualizado pelo loop do manager |
+| `src/MascotReaction.js` | Reação reutilizável, ancoragem na cabeça, tempo de exibição e cooldown |
 | `preview.html`, `preview.css`, `preview.js` | Playground usando o mesmo motor, com inspeção ampliada |
 | `contact-sheet.html`, `contact-sheet.js` | Folha vetorial com 92 poses, seis ou oito por ação |
 | `assets/mascot.svg` | Exportação vetorial estática do rig base para inspeção/reutilização; o motor usa o desenho canônico em JavaScript |
@@ -94,13 +121,14 @@ mascots.triggerEvent('dance_party', { duration: 10000 });
 | `setColor(username, '#rrggbb')` | Aplica cor hexadecimal de seis dígitos ao nome/aura/acessório; retorna booleano. |
 | `setAccessory(username, accessory)` | `none`, `crown`, `halo` ou `bow`; retorna booleano. |
 | `interact(username, propType)` | Inicia uma cena com `mug`, `button` ou `pillow`; retorna booleano e mantém somente um prop ativo. |
+| `react(username, emoji)` | Mostra uma das sete reações por dois segundos, substituindo a anterior; retorna booleano. |
 | `get(username)` / `getAll()` | Instância ou `null` / novo array das instâncias. Os objetos retornados são vivos; use os métodos públicos para controlá-los. |
 | `clear()` | Remove imediatamente todos os mascotes, partículas e ações coletivas pendentes. |
 | `pause()` / `resume()` | Congela/retoma relógio, filas, física e ações. |
 | `setConfig(options)` | Atualiza chaves conhecidas, valida tipos e limita valores. Retorna booleano. |
 | `triggerEvent(eventName, { duration })` | Inicia evento temporário; duração em ms, de 500 a 120000. Retorna `false` para evento desconhecido. Um novo evento substitui o anterior. |
 
-`spawn` aceita `x` opcional em pixels, `role` textual e os perfis `mischievous`, `mysterious`, `hyperactive`, `curious` e `lazy`. Sem perfil, os traços são aleatórios. Nomes são aparados e limitados a 80 caracteres Unicode; o identificador é sensível a maiúsculas. Cores são determinísticas por nome, sem armazenamento local. O nome visível é reduzido a 22 caracteres; o identificador completo continua acessível na API.
+`spawn` aceita `x` opcional em pixels, `role` textual e os perfis `mischievous`, `mysterious`, `hyperactive`, `curious` e `lazy`. Sem perfil, os traços são aleatórios. Nomes são aparados e limitados a 80 caracteres Unicode; o identificador é sensível a maiúsculas. Cores são determinísticas por nome, sem armazenamento local. Se a exibição opcional do nome estiver ligada, o texto é reduzido a 22 caracteres; o identificador completo continua acessível na API.
 
 Estados: `idle`, `walking`, `running`, `jumping`, `sitting`, `sleeping`, `talking`, `laughing`, `angry`, `confused`, `dancing`, `flying`, `spawning`, `despawning`. Ações terrestres recebidas durante um salto/voo aguardam a aterrissagem; a última ação pendente prevalece. Mensagens acordam imediatamente quem está dormindo, animam a boca e retomam o comportamento autônomo depois.
 
@@ -147,7 +175,8 @@ Edite `config.js`, ou chame `mascots.setConfig({ MASCOT_SIZE: 120 })`. Valores i
 | `GRAVITY` / `JUMP_FORCE` | `650` / `260` | Gravidade em px/s² / impulso em px/s. |
 | `ANIMATION_SPEED` | `1` | Multiplicador de ciclos expressivos. A passada continua ligada à distância e a física mantém suas unidades. |
 | `TARGET_FPS` | `60` | Teto pretendido de atualização; não garante desempenho do equipamento. |
-| `SHOW_NAMES` / `NAMES_MODE` | `true` / `always` | Nomes ligados / `always` ou `interactions`. |
+| `SHOW_NAMES` / `NAMES_MODE` | `false` / `always` | Nomes ocultos por padrão; modo opcional `always` ou `interactions` quando habilitados. |
+| `SHOW_REACTIONS` | `true` | Emojis acima da cabeça; desligar limpa a reação atual. |
 | `SHOW_SPEECH_BUBBLES` | `true` | Visibilidade dos balões; mensagens ainda animam o mascote. |
 | `ENABLE_GLOW` / `GLOW_INTENSITY` | `true` / `0.35` | Aura ligada / intensidade entre 0 e 1. |
 | `ENABLE_SOCIAL_INTERACTIONS` | `true` | Encontros por proximidade, com cooldown de 12–24 s. |
@@ -177,6 +206,10 @@ Para rodar a suíte opcional: **Node.js 22+** e Chrome instalado. Não são depe
 node tools/test.mjs
 # Conferir somente props e verificações básicas:
 node tools/test.mjs --props
+# Conferir reações, nomes e cenas dos props:
+node tools/test.mjs --reactions
+# Verificações de segurança, descarte de instâncias e heap após GC:
+node tools/test.mjs --security
 # Reexportar também o SVG estático a partir do rig canônico:
 node tools/test.mjs --export-assets
 # Chrome em outro caminho:

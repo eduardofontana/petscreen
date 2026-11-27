@@ -14,7 +14,7 @@
       if (type === 'chat_message') {
         if (typeof payload.message !== 'string' || !name) return false;
         if (!m.get(name)) m.spawn(name);
-        if (payload.message.trim().startsWith('!')) return this.command(name, payload.message);
+        if (MascotUtils.text(payload.message, m.config.CHAT_MAX_LENGTH).trim().startsWith('!')) return this.command(name, payload.message);
         return m.say(name, payload.message);
       }
       if (['follow', 'subscription', 'membership', 'donation'].includes(type)) { if (!m.get(name)) m.spawn(name); if (m.get(name)) { m.laugh(name); m.burst(m.get(name)); } return !!m.get(name); }
@@ -25,11 +25,11 @@
     }
     command(username, text) {
       if (typeof text !== 'string') return false;
-      const [command, arg] = text.trim().split(/\s+/);
+      const [command, arg] = MascotUtils.text(text, this.manager.config.CHAT_MAX_LENGTH).trim().split(/\s+/, 2);
       if (command === '!color') return this.manager.setColor(username, arg);
       if (command === '!angry') return this.manager.emote(username, 'angry');
-      const method = { '!jump': 'jump', '!sit': 'sit', '!sleep': 'sleep', '!dance': 'dance', '!run': 'run', '!fly': 'fly', '!laugh': 'laugh', '!walk': 'walk', '!wake': 'wake' }[command];
-      return method ? this.manager[method](username) : false;
+      const commands = { '!jump': 'jump', '!sit': 'sit', '!sleep': 'sleep', '!dance': 'dance', '!run': 'run', '!fly': 'fly', '!laugh': 'laugh', '!walk': 'walk', '!wake': 'wake' };
+      return Object.hasOwn(commands, command) ? this.manager[commands[command]](username) : false;
     }
   }
   window.PlatformAdapter = PlatformAdapter;

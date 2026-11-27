@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-26T23:24:54.932Z",
+  "date": "2026-11-26T23:49:34.416Z",
   "browser": "Chrome headless (local file://)",
   "results": [
     {
@@ -12,7 +12,7 @@
         ],
         "protocol": "file:",
         "parts": 42,
-        "firstPropAt": 15.29305668842135
+        "firstPropAt": 16.237358011197426
       }
     },
     {
@@ -22,7 +22,7 @@
         {
           "type": "mug",
           "direction": 1,
-          "frames": 507,
+          "frames": 481,
           "held": 198,
           "contactPx": 0.007,
           "supportPx": 0.002,
@@ -34,22 +34,22 @@
           "frames": 429,
           "held": 0,
           "contactPx": 0,
-          "supportPx": 0.005,
+          "supportPx": 0.004,
           "speech": true
         },
         {
           "type": "pillow",
           "direction": 1,
-          "frames": 756,
+          "frames": 770,
           "held": 0,
           "contactPx": 0,
-          "supportPx": 0.004,
+          "supportPx": 0.003,
           "speech": true
         },
         {
           "type": "mug",
           "direction": -1,
-          "frames": 482,
+          "frames": 480,
           "held": 198,
           "contactPx": 0.007,
           "supportPx": 0.002,
@@ -58,7 +58,7 @@
         {
           "type": "button",
           "direction": -1,
-          "frames": 434,
+          "frames": 430,
           "held": 0,
           "contactPx": 0,
           "supportPx": 0.005,
@@ -67,7 +67,7 @@
         {
           "type": "pillow",
           "direction": -1,
-          "frames": 774,
+          "frames": 759,
           "held": 0,
           "contactPx": 0,
           "supportPx": 0.004,
@@ -91,8 +91,8 @@
         "resized": true,
         "smallCancelled": true,
         "rejected": true,
-        "before": 330,
-        "after": 330
+        "before": 344,
+        "after": 344
       }
     },
     {
@@ -101,9 +101,9 @@
       "detail": {
         "invalid": true,
         "busy": true,
-        "first": "button",
-        "second": "pillow",
-        "interval": 49.11070438639598,
+        "first": "pillow",
+        "second": "mug",
+        "interval": 48.90108708389769,
         "disabled": true,
         "panel": true
       }
@@ -150,8 +150,8 @@
           }
         ],
         "hidden": true,
-        "t": 251.4165000000922,
-        "age": 4.000000000003183
+        "t": 257.51657066676114,
+        "age": 4.000000000000597
       }
     },
     {

@@ -1,0 +1,325 @@
+{
+  "date": "2026-11-26T23:52:38.745Z",
+  "browser": "Chrome headless (local file://)",
+  "results": [
+    {
+      "name": "Local preview / automatic demo",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "names": [
+          "Lucifer"
+        ],
+        "protocol": "file:",
+        "parts": 42,
+        "firstPropAt": 21.405682604156326
+      }
+    },
+    {
+      "name": "Props / complete scenes, hand contacts, head support and both directions",
+      "pass": true,
+      "detail": [
+        {
+          "type": "mug",
+          "direction": 1,
+          "frames": 484,
+          "held": 198,
+          "contactPx": 0.007,
+          "supportPx": 0.002,
+          "speech": true
+        },
+        {
+          "type": "button",
+          "direction": 1,
+          "frames": 450,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.004,
+          "speech": true
+        },
+        {
+          "type": "pillow",
+          "direction": 1,
+          "frames": 770,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.004,
+          "speech": true
+        },
+        {
+          "type": "mug",
+          "direction": -1,
+          "frames": 484,
+          "held": 198,
+          "contactPx": 0.007,
+          "supportPx": 0.002,
+          "speech": true
+        },
+        {
+          "type": "button",
+          "direction": -1,
+          "frames": 432,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.005,
+          "speech": true
+        },
+        {
+          "type": "pillow",
+          "direction": -1,
+          "frames": 760,
+          "held": 0,
+          "contactPx": 0,
+          "supportPx": 0.005,
+          "speech": true
+        }
+      ]
+    },
+    {
+      "name": "Props / interruptions, cleanup, pause, resize and reduced motion",
+      "pass": true,
+      "detail": {
+        "interruptions": [
+          "message",
+          "jump",
+          "event",
+          "disable",
+          "remove",
+          "clear"
+        ],
+        "frozen": true,
+        "resized": true,
+        "smallCancelled": true,
+        "rejected": true,
+        "before": 344,
+        "after": 344
+      }
+    },
+    {
+      "name": "Props / automatic spacing, API validation and preview controls",
+      "pass": true,
+      "detail": {
+        "invalid": true,
+        "busy": true,
+        "first": "button",
+        "second": "pillow",
+        "interval": 77.91154698145348,
+        "disabled": true,
+        "panel": true
+      }
+    },
+    {
+      "name": "Props / visual snapshots",
+      "pass": true,
+      "detail": "mug / button / pillow at 180 px"
+    },
+    {
+      "name": "Props / default size at both edges, initial interval and hidden scene",
+      "pass": true,
+      "detail": {
+        "edges": [
+          {
+            "edge": "left",
+            "type": "mug",
+            "chosen": 1
+          },
+          {
+            "edge": "left",
+            "type": "button",
+            "chosen": 1
+          },
+          {
+            "edge": "left",
+            "type": "pillow",
+            "chosen": 1
+          },
+          {
+            "edge": "right",
+            "type": "mug",
+            "chosen": -1
+          },
+          {
+            "edge": "right",
+            "type": "button",
+            "chosen": -1
+          },
+          {
+            "edge": "right",
+            "type": "pillow",
+            "chosen": -1
+          }
+        ],
+        "hidden": true,
+        "t": 253.34993600009375,
+        "age": 4.000000000003183
+      }
+    },
+    {
+      "name": "Reactions / names hidden by default, reset, optional labels and preview buttons",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "enabled": true,
+        "reset": true,
+        "panel": true,
+        "disabled": true,
+        "enabledAgain": true
+      }
+    },
+    {
+      "name": "Reactions / API replacement, expiry, safe input, movement and cleanup",
+      "pass": true,
+      "detail": {
+        "invalid": true,
+        "emojis": [
+          "🙄",
+          "😈",
+          "😇",
+          "😴",
+          "💤",
+          "❓",
+          "😂"
+        ],
+        "walking": true,
+        "moved": true,
+        "mirrored": false,
+        "expired": true,
+        "removed": true,
+        "cleaned": true
+      }
+    },
+    {
+      "name": "Reactions / props cues, text coexistence, edges and small-stage hiding",
+      "pass": true,
+      "detail": {
+        "samples": [
+          {
+            "type": "mug",
+            "size": 96,
+            "direction": 1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 96,
+            "direction": 1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 96,
+            "direction": 1,
+            "emoji": "😴",
+            "bubble": true
+          },
+          {
+            "type": "mug",
+            "size": 96,
+            "direction": -1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 96,
+            "direction": -1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 96,
+            "direction": -1,
+            "emoji": "😴",
+            "bubble": true
+          },
+          {
+            "type": "mug",
+            "size": 180,
+            "direction": 1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 180,
+            "direction": 1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 180,
+            "direction": 1,
+            "emoji": "😴",
+            "bubble": true
+          },
+          {
+            "type": "mug",
+            "size": 180,
+            "direction": -1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 180,
+            "direction": -1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 180,
+            "direction": -1,
+            "emoji": "😴",
+            "bubble": true
+          }
+        ],
+        "smallHidden": true
+      }
+    },
+    {
+      "name": "Reactions / simulation clock, hidden source, reduced motion and cooldown",
+      "pass": true,
+      "detail": {
+        "paused": true,
+        "hidden": true,
+        "noRise": true,
+        "first": true,
+        "cooldown": true,
+        "ready": true
+      }
+    },
+    {
+      "name": "Transparent overlay / local resources / no controls",
+      "pass": true,
+      "detail": {
+        "background": "rgba(0, 0, 0, 0)",
+        "count": 1,
+        "controls": 0,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Vector contact sheet / unique SVG ids",
+      "pass": true,
+      "detail": {
+        "rows": 14,
+        "poses": 92,
+        "unique": true
+      }
+    },
+    {
+      "name": "No JS exceptions / no external page requests",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "errors": []
+}

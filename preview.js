@@ -24,7 +24,9 @@
     [...$('roster').children].forEach((btn, i) => { const a = list[i]; if (a) { btn.querySelector('.roster-state').textContent = labels[a.state]; btn.querySelector('.color-dot').style.background = a.color; } });
     $('count').textContent = $('roster-count').textContent = list.length;
     const empty = !m.get(selected); $('identity-color').disabled = $('accessory').disabled = empty;
+    for (const [id, key] of toggles) $(id).checked = m.config[key];
     for (const btn of $('animation-buttons').children) btn.disabled = empty;
+    for (const btn of $('reaction-buttons').children) btn.disabled = empty || !m.config.SHOW_REACTIONS;
   }
   Object.entries(labels).forEach(([state, label], i) => {
     const btn = U.element('button', '', $('animation-buttons')); btn.type = 'button'; U.element('span', '', btn).textContent = icons[i]; btn.append(document.createTextNode(label)); btn.dataset.state = state;
@@ -44,7 +46,14 @@
   $('accessory').addEventListener('change', e => m.setAccessory(selected, e.target.value));
   const controls = [['size', 'MASCOT_SIZE', 1, v => v + ' px'], ['speed', 'ANIMATION_SPEED', .01, v => v.toFixed(1) + '×'], ['glow', 'GLOW_INTENSITY', .01, v => Math.round(v * 100) + '%']];
   for (const [id, key, factor, format] of controls) $(id).addEventListener('input', e => { const value = Number(e.target.value) * factor; m.setConfig({ [key]: value }); $(id + '-value').textContent = format(value); });
-  for (const [id, key] of [['show-names', 'SHOW_NAMES'], ['show-bubbles', 'SHOW_SPEECH_BUBBLES'], ['enable-glow', 'ENABLE_GLOW'], ['demo-mode', 'DEMO_MODE']]) $(id).addEventListener('change', e => m.setConfig({ [key]: e.target.checked }));
+  const toggles = [['show-names', 'SHOW_NAMES'], ['show-bubbles', 'SHOW_SPEECH_BUBBLES'], ['show-reactions', 'SHOW_REACTIONS'], ['enable-glow', 'ENABLE_GLOW'], ['demo-mode', 'DEMO_MODE'], ['enable-props', 'ENABLE_PROPS']];
+  for (const [id, key] of toggles) { $(id).checked = m.config[key]; if (id !== 'enable-props') $(id).addEventListener('change', e => { m.setConfig({ [key]: e.target.checked }); updateRoster(); }); }
+  const reactionLabels = ['Tédio', 'Travessura', 'Inocente', 'Sono', 'Descanso', 'Confusão', 'Risada'];
+  MascotReaction.emojis.forEach((emoji, index) => {
+    const button = U.element('button', '', $('reaction-buttons')); button.type = 'button'; button.textContent = emoji;
+    button.title = reactionLabels[index]; button.setAttribute('aria-label', reactionLabels[index]); button.dataset.emoji = emoji;
+    button.addEventListener('click', () => { if (m.react(selected, emoji)) notify(emoji + ' · ' + reactionLabels[index]); else notify('Selecione um mascote e ative as reações.'); });
+  });
   $('names-interactions').addEventListener('change', e => m.setConfig({ NAMES_MODE: e.target.checked ? 'interactions' : 'always' }));
   for (const btn of document.querySelectorAll('[data-bg]')) btn.addEventListener('click', () => { document.querySelector('.scene').dataset.background = btn.dataset.bg; document.querySelectorAll('[data-bg]').forEach(b => b.classList.toggle('active', b === btn)); });
   for (const btn of document.querySelectorAll('[data-event]')) btn.addEventListener('click', () => { m.triggerEvent(btn.dataset.event); notify(btn.textContent.replace('↗', '').trim() + ' · 10 segundos'); });
@@ -61,7 +70,7 @@
   $('reset').addEventListener('click', () => {
     m.clear(); m.setConfig(MASCOT_DEFAULTS); m.resume(); m.startDemo(); selected = 'Lucifer';
     for (const [id, key, factor, format] of controls) { $(id).value = m.config[key] / factor; $(id + '-value').textContent = format(m.config[key]); }
-    for (const id of ['show-names', 'show-bubbles', 'enable-glow', 'demo-mode', 'enable-props']) $(id).checked = true;
+    for (const [id, key] of toggles) $(id).checked = m.config[key];
     $('names-interactions').checked = false; $('pause').textContent = 'Ⅱ Pausar'; choose(selected); notify('Elenco e configurações restaurados.');
   });
   $('pause').addEventListener('click', () => { if (m.paused) m.resume(); else m.pause(); $('pause').textContent = m.paused ? '▷ Retomar' : 'Ⅱ Pausar'; });

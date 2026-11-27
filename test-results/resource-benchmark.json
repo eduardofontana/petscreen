@@ -1,0 +1,1107 @@
+{
+  "measuredAt": "2026-11-26T23:40:01.650Z",
+  "system": {
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+    "logicalThreads": 12,
+    "ramGiB": 31.91,
+    "os": "10.0.26300",
+    "browser": "Chrome/158.0.8127.89"
+  },
+  "method": {
+    "resolution": "1920x300",
+    "mascotSize": 96,
+    "gpuAcceleration": false,
+    "scope": "Only processes reported by the isolated Chrome instance. Node and PowerShell sampler excluded.",
+    "cpu": "Delta of cumulative process CPU seconds / elapsed seconds / logical processor count * 100.",
+    "memory": "PrivateMiB is private committed bytes, not physical RAM. Working-set sum can double-count shared pages. JS heap is exact CDP Performance data, no forced GC.",
+    "workload": "One mascot walking continuously. Each prop case includes approach, interaction, departure and any remaining time walking. Approximately one-second CPU samples; memory snapshot at case end. Short synthetic run; no OBS or game running as part of the test."
+  },
+  "cases": [
+    {
+      "name": "Navegador vazio",
+      "elapsedSeconds": 6.063,
+      "mascots": 0,
+      "cpuAveragePercent": 1.256,
+      "cpuPeak1sPercent": 2.68,
+      "cpuByProcessTypePercent": {
+        "browser": 1.138,
+        "renderer": 0.007,
+        "GPU": 0.028,
+        "network.mojom.NetworkService": 0.073,
+        "storage.mojom.StorageService": 0.009
+      },
+      "browserPrivateMiB": 205.4,
+      "browserWorkingSetSumMiB": 494.2,
+      "rendererPrivateMiB": 122.3,
+      "jsHeapEndMiB": 0.43,
+      "jsHeapPeakMiB": 0.43,
+      "updatesPerSecond": null,
+      "updateIntervalP95Ms": null,
+      "rendererTaskMsPerSecond": 0.23,
+      "scriptMsPerSecond": 0,
+      "layoutMsPerSecond": 0,
+      "nodes": 3,
+      "states": {},
+      "props": [],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 151584768,
+          "privateBytes": 52404224
+        },
+        {
+          "id": 17384,
+          "workingSet": 46383104,
+          "privateBytes": 23724032
+        },
+        {
+          "id": 5436,
+          "workingSet": 41017344,
+          "privateBytes": 20094976
+        },
+        {
+          "id": 8696,
+          "workingSet": 32440320,
+          "privateBytes": 15400960
+        },
+        {
+          "id": 18940,
+          "workingSet": 41238528,
+          "privateBytes": 20332544
+        },
+        {
+          "id": 9692,
+          "workingSet": 46895104,
+          "privateBytes": 18661376
+        },
+        {
+          "id": 3468,
+          "workingSet": 68075520,
+          "privateBytes": 30019584
+        },
+        {
+          "id": 14768,
+          "workingSet": 37691392,
+          "privateBytes": 14843904
+        },
+        {
+          "id": 18448,
+          "workingSet": 33787904,
+          "privateBytes": 11702272
+        },
+        {
+          "id": 16056,
+          "workingSet": 19111936,
+          "privateBytes": 8241152
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.013,
+          "cpuPercent": 1.56,
+          "jsHeapBytes": 454828
+        },
+        {
+          "atSeconds": 2.023,
+          "cpuPercent": 2.68,
+          "jsHeapBytes": 454828
+        },
+        {
+          "atSeconds": 3.041,
+          "cpuPercent": 2.422,
+          "jsHeapBytes": 454828
+        },
+        {
+          "atSeconds": 4.05,
+          "cpuPercent": 0.743,
+          "jsHeapBytes": 454828
+        },
+        {
+          "atSeconds": 5.055,
+          "cpuPercent": 0.052,
+          "jsHeapBytes": 454828
+        },
+        {
+          "atSeconds": 6.061,
+          "cpuPercent": 0.102,
+          "jsHeapBytes": 454828
+        }
+      ]
+    },
+    {
+      "name": "Overlay vazio",
+      "elapsedSeconds": 6.056,
+      "mascots": 0,
+      "cpuAveragePercent": 0.184,
+      "cpuPeak1sPercent": 0.286,
+      "cpuByProcessTypePercent": {
+        "browser": 0.032,
+        "renderer": 0.104,
+        "GPU": 0.038,
+        "network.mojom.NetworkService": 0.011,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 214.6,
+      "browserWorkingSetSumMiB": 515.7,
+      "rendererPrivateMiB": 130.9,
+      "jsHeapEndMiB": 1.55,
+      "jsHeapPeakMiB": 1.55,
+      "updatesPerSecond": 59.9,
+      "updateIntervalP95Ms": 17.9,
+      "rendererTaskMsPerSecond": 5.4,
+      "scriptMsPerSecond": 1.48,
+      "layoutMsPerSecond": 0,
+      "nodes": 19,
+      "states": {},
+      "props": [],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 154046464,
+          "privateBytes": 52973568
+        },
+        {
+          "id": 17384,
+          "workingSet": 46084096,
+          "privateBytes": 23457792
+        },
+        {
+          "id": 5436,
+          "workingSet": 40824832,
+          "privateBytes": 19877888
+        },
+        {
+          "id": 8696,
+          "workingSet": 32153600,
+          "privateBytes": 15052800
+        },
+        {
+          "id": 18940,
+          "workingSet": 40902656,
+          "privateBytes": 20070400
+        },
+        {
+          "id": 9692,
+          "workingSet": 69738496,
+          "privateBytes": 30019584
+        },
+        {
+          "id": 3468,
+          "workingSet": 66707456,
+          "privateBytes": 28729344
+        },
+        {
+          "id": 14768,
+          "workingSet": 37146624,
+          "privateBytes": 14876672
+        },
+        {
+          "id": 18448,
+          "workingSet": 34041856,
+          "privateBytes": 11776000
+        },
+        {
+          "id": 16056,
+          "workingSet": 19116032,
+          "privateBytes": 8241152
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.008,
+          "cpuPercent": 0.286,
+          "jsHeapBytes": 1402556
+        },
+        {
+          "atSeconds": 2.012,
+          "cpuPercent": 0.179,
+          "jsHeapBytes": 1445756
+        },
+        {
+          "atSeconds": 3.024,
+          "cpuPercent": 0.143,
+          "jsHeapBytes": 1490476
+        },
+        {
+          "atSeconds": 4.036,
+          "cpuPercent": 0.148,
+          "jsHeapBytes": 1535560
+        },
+        {
+          "atSeconds": 5.044,
+          "cpuPercent": 0.167,
+          "jsHeapBytes": 1579420
+        },
+        {
+          "atSeconds": 6.054,
+          "cpuPercent": 0.174,
+          "jsHeapBytes": 1626860
+        }
+      ]
+    },
+    {
+      "name": "1 mascote caminhando, aura ligada",
+      "elapsedSeconds": 12.122,
+      "mascots": 1,
+      "cpuAveragePercent": 1.461,
+      "cpuPeak1sPercent": 1.809,
+      "cpuByProcessTypePercent": {
+        "browser": 0.048,
+        "renderer": 1.319,
+        "GPU": 0.093,
+        "network.mojom.NetworkService": 0.001,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 241,
+      "browserWorkingSetSumMiB": 548,
+      "rendererPrivateMiB": 157,
+      "jsHeapEndMiB": 1.35,
+      "jsHeapPeakMiB": 2,
+      "updatesPerSecond": 60,
+      "updateIntervalP95Ms": 17.9,
+      "rendererTaskMsPerSecond": 31.86,
+      "scriptMsPerSecond": 8.9,
+      "layoutMsPerSecond": 2.07,
+      "nodes": 85,
+      "states": {
+        "walking": 728
+      },
+      "props": [],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 154796032,
+          "privateBytes": 53157888
+        },
+        {
+          "id": 17384,
+          "workingSet": 46088192,
+          "privateBytes": 23457792
+        },
+        {
+          "id": 5436,
+          "workingSet": 40828928,
+          "privateBytes": 19877888
+        },
+        {
+          "id": 8696,
+          "workingSet": 32153600,
+          "privateBytes": 15052800
+        },
+        {
+          "id": 18940,
+          "workingSet": 40906752,
+          "privateBytes": 20070400
+        },
+        {
+          "id": 9692,
+          "workingSet": 102354944,
+          "privateBytes": 57397248
+        },
+        {
+          "id": 3468,
+          "workingSet": 66711552,
+          "privateBytes": 28729344
+        },
+        {
+          "id": 14768,
+          "workingSet": 37588992,
+          "privateBytes": 14897152
+        },
+        {
+          "id": 18448,
+          "workingSet": 34045952,
+          "privateBytes": 11776000
+        },
+        {
+          "id": 16056,
+          "workingSet": 19116032,
+          "privateBytes": 8241152
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.012,
+          "cpuPercent": 1.691,
+          "jsHeapBytes": 1352352
+        },
+        {
+          "atSeconds": 2.016,
+          "cpuPercent": 1.528,
+          "jsHeapBytes": 1291780
+        },
+        {
+          "atSeconds": 3.024,
+          "cpuPercent": 1.38,
+          "jsHeapBytes": 1277464
+        },
+        {
+          "atSeconds": 4.035,
+          "cpuPercent": 1.284,
+          "jsHeapBytes": 2026132
+        },
+        {
+          "atSeconds": 5.041,
+          "cpuPercent": 1.342,
+          "jsHeapBytes": 1894028
+        },
+        {
+          "atSeconds": 6.056,
+          "cpuPercent": 1.792,
+          "jsHeapBytes": 1775880
+        },
+        {
+          "atSeconds": 7.066,
+          "cpuPercent": 1.521,
+          "jsHeapBytes": 1651680
+        },
+        {
+          "atSeconds": 8.078,
+          "cpuPercent": 1.809,
+          "jsHeapBytes": 1495156
+        },
+        {
+          "atSeconds": 9.093,
+          "cpuPercent": 1.505,
+          "jsHeapBytes": 2097124
+        },
+        {
+          "atSeconds": 10.101,
+          "cpuPercent": 1.243,
+          "jsHeapBytes": 1863980
+        },
+        {
+          "atSeconds": 11.111,
+          "cpuPercent": 1.226,
+          "jsHeapBytes": 1624156
+        },
+        {
+          "atSeconds": 12.12,
+          "cpuPercent": 1.207,
+          "jsHeapBytes": 1416348
+        }
+      ]
+    },
+    {
+      "name": "Interação: mug",
+      "elapsedSeconds": 10.097,
+      "mascots": 1,
+      "cpuAveragePercent": 1.419,
+      "cpuPeak1sPercent": 1.761,
+      "cpuByProcessTypePercent": {
+        "browser": 0.037,
+        "renderer": 1.308,
+        "GPU": 0.073,
+        "network.mojom.NetworkService": 0.001,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 194.8,
+      "browserWorkingSetSumMiB": 447,
+      "rendererPrivateMiB": 111.5,
+      "jsHeapEndMiB": 2.02,
+      "jsHeapPeakMiB": 2.22,
+      "updatesPerSecond": 60,
+      "updateIntervalP95Ms": 17.9,
+      "rendererTaskMsPerSecond": 29.54,
+      "scriptMsPerSecond": 9.28,
+      "layoutMsPerSecond": 1.82,
+      "nodes": 85,
+      "states": {
+        "walking": 232,
+        "idle": 374
+      },
+      "props": [
+        "mug"
+      ],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 154316800,
+          "privateBytes": 52695040
+        },
+        {
+          "id": 8696,
+          "workingSet": 32100352,
+          "privateBytes": 14950400
+        },
+        {
+          "id": 9692,
+          "workingSet": 126107648,
+          "privateBytes": 77123584
+        },
+        {
+          "id": 3468,
+          "workingSet": 65662976,
+          "privateBytes": 24805376
+        },
+        {
+          "id": 14768,
+          "workingSet": 37502976,
+          "privateBytes": 14868480
+        },
+        {
+          "id": 18448,
+          "workingSet": 33972224,
+          "privateBytes": 11669504
+        },
+        {
+          "id": 16056,
+          "workingSet": 19058688,
+          "privateBytes": 8134656
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.011,
+          "cpuPercent": 1.697,
+          "jsHeapBytes": 1929084
+        },
+        {
+          "atSeconds": 2.021,
+          "cpuPercent": 1.543,
+          "jsHeapBytes": 2045060
+        },
+        {
+          "atSeconds": 3.028,
+          "cpuPercent": 1.502,
+          "jsHeapBytes": 2116536
+        },
+        {
+          "atSeconds": 4.035,
+          "cpuPercent": 1.761,
+          "jsHeapBytes": 2298780
+        },
+        {
+          "atSeconds": 5.045,
+          "cpuPercent": 1.528,
+          "jsHeapBytes": 1610424
+        },
+        {
+          "atSeconds": 6.06,
+          "cpuPercent": 1.418,
+          "jsHeapBytes": 1627192
+        },
+        {
+          "atSeconds": 7.072,
+          "cpuPercent": 1.17,
+          "jsHeapBytes": 1587956
+        },
+        {
+          "atSeconds": 8.076,
+          "cpuPercent": 1.172,
+          "jsHeapBytes": 2326100
+        },
+        {
+          "atSeconds": 9.084,
+          "cpuPercent": 1.185,
+          "jsHeapBytes": 2211652
+        },
+        {
+          "atSeconds": 10.096,
+          "cpuPercent": 1.214,
+          "jsHeapBytes": 2102596
+        }
+      ]
+    },
+    {
+      "name": "Interação: button",
+      "elapsedSeconds": 10.118,
+      "mascots": 1,
+      "cpuAveragePercent": 1.314,
+      "cpuPeak1sPercent": 1.433,
+      "cpuByProcessTypePercent": {
+        "browser": 0.01,
+        "renderer": 1.233,
+        "GPU": 0.07,
+        "network.mojom.NetworkService": 0.002,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 211.4,
+      "browserWorkingSetSumMiB": 463.6,
+      "rendererPrivateMiB": 128.1,
+      "jsHeapEndMiB": 2.09,
+      "jsHeapPeakMiB": 2.4,
+      "updatesPerSecond": 60.1,
+      "updateIntervalP95Ms": 18,
+      "rendererTaskMsPerSecond": 27.85,
+      "scriptMsPerSecond": 8.31,
+      "layoutMsPerSecond": 1.69,
+      "nodes": 85,
+      "states": {
+        "walking": 289,
+        "idle": 319
+      },
+      "props": [
+        "button"
+      ],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 154329088,
+          "privateBytes": 52707328
+        },
+        {
+          "id": 8696,
+          "workingSet": 32100352,
+          "privateBytes": 14950400
+        },
+        {
+          "id": 9692,
+          "workingSet": 143458304,
+          "privateBytes": 94588928
+        },
+        {
+          "id": 3468,
+          "workingSet": 65662976,
+          "privateBytes": 24805376
+        },
+        {
+          "id": 14768,
+          "workingSet": 37568512,
+          "privateBytes": 14880768
+        },
+        {
+          "id": 18448,
+          "workingSet": 33927168,
+          "privateBytes": 11616256
+        },
+        {
+          "id": 16056,
+          "workingSet": 19058688,
+          "privateBytes": 8134656
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.01,
+          "cpuPercent": 1.41,
+          "jsHeapBytes": 1800464
+        },
+        {
+          "atSeconds": 2.021,
+          "cpuPercent": 1.433,
+          "jsHeapBytes": 1908552
+        },
+        {
+          "atSeconds": 3.033,
+          "cpuPercent": 1.423,
+          "jsHeapBytes": 2028044
+        },
+        {
+          "atSeconds": 4.041,
+          "cpuPercent": 1.41,
+          "jsHeapBytes": 2102108
+        },
+        {
+          "atSeconds": 5.057,
+          "cpuPercent": 1.425,
+          "jsHeapBytes": 2107744
+        },
+        {
+          "atSeconds": 6.067,
+          "cpuPercent": 1.201,
+          "jsHeapBytes": 2046664
+        },
+        {
+          "atSeconds": 7.081,
+          "cpuPercent": 1.266,
+          "jsHeapBytes": 1867616
+        },
+        {
+          "atSeconds": 8.098,
+          "cpuPercent": 1.183,
+          "jsHeapBytes": 2521664
+        },
+        {
+          "atSeconds": 9.113,
+          "cpuPercent": 1.217,
+          "jsHeapBytes": 2353688
+        },
+        {
+          "atSeconds": 10.117,
+          "cpuPercent": 1.169,
+          "jsHeapBytes": 2181596
+        }
+      ]
+    },
+    {
+      "name": "Interação: pillow",
+      "elapsedSeconds": 15.135,
+      "mascots": 1,
+      "cpuAveragePercent": 1.039,
+      "cpuPeak1sPercent": 1.462,
+      "cpuByProcessTypePercent": {
+        "browser": 0.015,
+        "renderer": 0.945,
+        "GPU": 0.076,
+        "network.mojom.NetworkService": 0.002,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 212.8,
+      "browserWorkingSetSumMiB": 473,
+      "rendererPrivateMiB": 132.3,
+      "jsHeapEndMiB": 1.77,
+      "jsHeapPeakMiB": 2.52,
+      "updatesPerSecond": 60,
+      "updateIntervalP95Ms": 17.9,
+      "rendererTaskMsPerSecond": 28.13,
+      "scriptMsPerSecond": 8.42,
+      "layoutMsPerSecond": 1.57,
+      "nodes": 85,
+      "states": {
+        "idle": 650,
+        "walking": 258
+      },
+      "props": [
+        "pillow"
+      ],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 151859200,
+          "privateBytes": 49901568
+        },
+        {
+          "id": 8696,
+          "workingSet": 32120832,
+          "privateBytes": 14950400
+        },
+        {
+          "id": 9692,
+          "workingSet": 153567232,
+          "privateBytes": 99000320
+        },
+        {
+          "id": 3468,
+          "workingSet": 65662976,
+          "privateBytes": 24805376
+        },
+        {
+          "id": 14768,
+          "workingSet": 39784448,
+          "privateBytes": 14954496
+        },
+        {
+          "id": 18448,
+          "workingSet": 33857536,
+          "privateBytes": 11485184
+        },
+        {
+          "id": 16056,
+          "workingSet": 19083264,
+          "privateBytes": 8073216
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.007,
+          "cpuPercent": 1.305,
+          "jsHeapBytes": 1898692
+        },
+        {
+          "atSeconds": 2.016,
+          "cpuPercent": 1.325,
+          "jsHeapBytes": 2091196
+        },
+        {
+          "atSeconds": 3.022,
+          "cpuPercent": 1.118,
+          "jsHeapBytes": 2296968
+        },
+        {
+          "atSeconds": 4.031,
+          "cpuPercent": 0.602,
+          "jsHeapBytes": 2476376
+        },
+        {
+          "atSeconds": 5.041,
+          "cpuPercent": 0.611,
+          "jsHeapBytes": 2637412
+        },
+        {
+          "atSeconds": 6.054,
+          "cpuPercent": 0.631,
+          "jsHeapBytes": 1991036
+        },
+        {
+          "atSeconds": 7.065,
+          "cpuPercent": 0.684,
+          "jsHeapBytes": 2143028
+        },
+        {
+          "atSeconds": 8.075,
+          "cpuPercent": 0.645,
+          "jsHeapBytes": 2313944
+        },
+        {
+          "atSeconds": 9.091,
+          "cpuPercent": 1.103,
+          "jsHeapBytes": 1229968
+        },
+        {
+          "atSeconds": 10.1,
+          "cpuPercent": 1.462,
+          "jsHeapBytes": 1507268
+        },
+        {
+          "atSeconds": 11.11,
+          "cpuPercent": 1.295,
+          "jsHeapBytes": 1404496
+        },
+        {
+          "atSeconds": 12.12,
+          "cpuPercent": 1.176,
+          "jsHeapBytes": 1244232
+        },
+        {
+          "atSeconds": 13.128,
+          "cpuPercent": 1.198,
+          "jsHeapBytes": 1893748
+        },
+        {
+          "atSeconds": 14.131,
+          "cpuPercent": 1.242,
+          "jsHeapBytes": 1233164
+        },
+        {
+          "atSeconds": 15.133,
+          "cpuPercent": 1.189,
+          "jsHeapBytes": 1858192
+        }
+      ]
+    },
+    {
+      "name": "Fonte oculta",
+      "elapsedSeconds": 6.066,
+      "mascots": 1,
+      "cpuAveragePercent": 0.141,
+      "cpuPeak1sPercent": 0.162,
+      "cpuByProcessTypePercent": {
+        "browser": 0.014,
+        "renderer": 0.086,
+        "GPU": 0.034,
+        "network.mojom.NetworkService": 0.005,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 211.3,
+      "browserWorkingSetSumMiB": 469.9,
+      "rendererPrivateMiB": 130.9,
+      "jsHeapEndMiB": 1.19,
+      "jsHeapPeakMiB": 1.19,
+      "updatesPerSecond": 0,
+      "updateIntervalP95Ms": null,
+      "rendererTaskMsPerSecond": 4.26,
+      "scriptMsPerSecond": 0.56,
+      "layoutMsPerSecond": 0,
+      "nodes": 85,
+      "states": {},
+      "props": [],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 152059904,
+          "privateBytes": 49831936
+        },
+        {
+          "id": 8696,
+          "workingSet": 32120832,
+          "privateBytes": 14950400
+        },
+        {
+          "id": 9692,
+          "workingSet": 150859776,
+          "privateBytes": 97505280
+        },
+        {
+          "id": 3468,
+          "workingSet": 65662976,
+          "privateBytes": 24805376
+        },
+        {
+          "id": 14768,
+          "workingSet": 39071744,
+          "privateBytes": 14893056
+        },
+        {
+          "id": 18448,
+          "workingSet": 33861632,
+          "privateBytes": 11485184
+        },
+        {
+          "id": 16056,
+          "workingSet": 19083264,
+          "privateBytes": 8073216
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.008,
+          "cpuPercent": 0.156,
+          "jsHeapBytes": 1233300
+        },
+        {
+          "atSeconds": 2.018,
+          "cpuPercent": 0.135,
+          "jsHeapBytes": 1236960
+        },
+        {
+          "atSeconds": 3.027,
+          "cpuPercent": 0.162,
+          "jsHeapBytes": 1240560
+        },
+        {
+          "atSeconds": 4.038,
+          "cpuPercent": 0.128,
+          "jsHeapBytes": 1244220
+        },
+        {
+          "atSeconds": 5.049,
+          "cpuPercent": 0.128,
+          "jsHeapBytes": 1247772
+        },
+        {
+          "atSeconds": 6.064,
+          "cpuPercent": 0.128,
+          "jsHeapBytes": 1251252
+        }
+      ]
+    },
+    {
+      "name": "1 mascote caminhando, aura desligada",
+      "elapsedSeconds": 10.081,
+      "mascots": 1,
+      "cpuAveragePercent": 1.039,
+      "cpuPeak1sPercent": 1.24,
+      "cpuByProcessTypePercent": {
+        "browser": 0.009,
+        "renderer": 0.963,
+        "GPU": 0.066,
+        "network.mojom.NetworkService": 0,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 211.5,
+      "browserWorkingSetSumMiB": 472,
+      "rendererPrivateMiB": 131,
+      "jsHeapEndMiB": 1.23,
+      "jsHeapPeakMiB": 1.75,
+      "updatesPerSecond": 60,
+      "updateIntervalP95Ms": 17.7,
+      "rendererTaskMsPerSecond": 23.43,
+      "scriptMsPerSecond": 5.75,
+      "layoutMsPerSecond": 1.44,
+      "nodes": 85,
+      "states": {
+        "walking": 605
+      },
+      "props": [],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 152104960,
+          "privateBytes": 49868800
+        },
+        {
+          "id": 8696,
+          "workingSet": 32120832,
+          "privateBytes": 14950400
+        },
+        {
+          "id": 9692,
+          "workingSet": 152690688,
+          "privateBytes": 97579008
+        },
+        {
+          "id": 3468,
+          "workingSet": 65662976,
+          "privateBytes": 24805376
+        },
+        {
+          "id": 14768,
+          "workingSet": 39432192,
+          "privateBytes": 14962688
+        },
+        {
+          "id": 18448,
+          "workingSet": 33861632,
+          "privateBytes": 11485184
+        },
+        {
+          "id": 16056,
+          "workingSet": 19083264,
+          "privateBytes": 8073216
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.002,
+          "cpuPercent": 1.176,
+          "jsHeapBytes": 1152520
+        },
+        {
+          "atSeconds": 2.012,
+          "cpuPercent": 1.014,
+          "jsHeapBytes": 1808332
+        },
+        {
+          "atSeconds": 3.021,
+          "cpuPercent": 1.024,
+          "jsHeapBytes": 1612288
+        },
+        {
+          "atSeconds": 4.037,
+          "cpuPercent": 1.021,
+          "jsHeapBytes": 1565472
+        },
+        {
+          "atSeconds": 5.047,
+          "cpuPercent": 0.989,
+          "jsHeapBytes": 1396484
+        },
+        {
+          "atSeconds": 6.051,
+          "cpuPercent": 0.913,
+          "jsHeapBytes": 1192784
+        },
+        {
+          "atSeconds": 7.058,
+          "cpuPercent": 1.014,
+          "jsHeapBytes": 1830504
+        },
+        {
+          "atSeconds": 8.06,
+          "cpuPercent": 1.24,
+          "jsHeapBytes": 1617616
+        },
+        {
+          "atSeconds": 9.076,
+          "cpuPercent": 0.992,
+          "jsHeapBytes": 1418300
+        },
+        {
+          "atSeconds": 10.08,
+          "cpuPercent": 1.002,
+          "jsHeapBytes": 1290312
+        }
+      ]
+    },
+    {
+      "name": "1 mascote caminhando, limite 30 FPS",
+      "elapsedSeconds": 10.103,
+      "mascots": 1,
+      "cpuAveragePercent": 0.816,
+      "cpuPeak1sPercent": 0.975,
+      "cpuByProcessTypePercent": {
+        "browser": 0.01,
+        "renderer": 0.741,
+        "GPU": 0.064,
+        "network.mojom.NetworkService": 0,
+        "storage.mojom.StorageService": 0
+      },
+      "browserPrivateMiB": 213.1,
+      "browserWorkingSetSumMiB": 474,
+      "rendererPrivateMiB": 132.7,
+      "jsHeapEndMiB": 1.18,
+      "jsHeapPeakMiB": 1.85,
+      "updatesPerSecond": 30,
+      "updateIntervalP95Ms": 34.3,
+      "rendererTaskMsPerSecond": 18.81,
+      "scriptMsPerSecond": 4.67,
+      "layoutMsPerSecond": 1.01,
+      "nodes": 85,
+      "states": {
+        "walking": 303
+      },
+      "props": [],
+      "processMemory": [
+        {
+          "id": 5632,
+          "workingSet": 152047616,
+          "privateBytes": 49811456
+        },
+        {
+          "id": 8696,
+          "workingSet": 32120832,
+          "privateBytes": 14950400
+        },
+        {
+          "id": 9692,
+          "workingSet": 154808320,
+          "privateBytes": 99389440
+        },
+        {
+          "id": 3468,
+          "workingSet": 65662976,
+          "privateBytes": 24805376
+        },
+        {
+          "id": 14768,
+          "workingSet": 39481344,
+          "privateBytes": 14962688
+        },
+        {
+          "id": 18448,
+          "workingSet": 33861632,
+          "privateBytes": 11485184
+        },
+        {
+          "id": 16056,
+          "workingSet": 19083264,
+          "privateBytes": 8073216
+        }
+      ],
+      "samples": [
+        {
+          "atSeconds": 1.005,
+          "cpuPercent": 0.956,
+          "jsHeapBytes": 1405876
+        },
+        {
+          "atSeconds": 2.015,
+          "cpuPercent": 0.78,
+          "jsHeapBytes": 1717840
+        },
+        {
+          "atSeconds": 3.024,
+          "cpuPercent": 0.726,
+          "jsHeapBytes": 1216000
+        },
+        {
+          "atSeconds": 4.038,
+          "cpuPercent": 0.754,
+          "jsHeapBytes": 1527356
+        },
+        {
+          "atSeconds": 5.05,
+          "cpuPercent": 0.741,
+          "jsHeapBytes": 1840216
+        },
+        {
+          "atSeconds": 6.06,
+          "cpuPercent": 0.746,
+          "jsHeapBytes": 1316644
+        },
+        {
+          "atSeconds": 7.066,
+          "cpuPercent": 0.841,
+          "jsHeapBytes": 1627976
+        },
+        {
+          "atSeconds": 8.08,
+          "cpuPercent": 0.975,
+          "jsHeapBytes": 1942340
+        },
+        {
+          "atSeconds": 9.088,
+          "cpuPercent": 0.848,
+          "jsHeapBytes": 1428728
+        },
+        {
+          "atSeconds": 10.102,
+          "cpuPercent": 0.788,
+          "jsHeapBytes": 1233524
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

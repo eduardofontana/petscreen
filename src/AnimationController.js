@@ -3,7 +3,7 @@
   const U = window.MascotUtils, TAU = Math.PI * 2;
   class AnimationController {
     constructor(seed) { this.state = 'idle'; this.time = 0; this.phase = seed % 100 / 100; this.pose = SvgRig.rest(); this.from = Object.assign({}, this.pose); this.blend = 1; }
-    setState(state) { if (!MascotAnimations[state] || state === this.state) return; this.from = Object.assign({}, this.pose); this.state = state; this.time = 0; this.blend = 0; }
+    setState(state) { if (typeof state !== 'string' || !Object.hasOwn(MascotAnimations, state) || state === this.state) return; this.from = Object.assign({}, this.pose); this.state = state; this.time = 0; this.blend = 0; }
     update(dt, mascot) {
       const speed = mascot.manager.config.ANIMATION_SPEED;
       this.time += dt * speed; this.blend = Math.min(1, this.blend + dt / .22);
@@ -20,7 +20,7 @@
       return this.pose;
     }
     sample(state, t, phase, seed, reduced) {
-      const p = SvgRig.rest(), spec = MascotAnimations[state] || MascotAnimations.idle;
+      const p = SvgRig.rest(), spec = Object.hasOwn(MascotAnimations, state) ? MascotAnimations[state] : MascotAnimations.idle;
       const q = t / spec.duration * TAU, s = Math.sin(q), c = Math.cos(q);
       p.y = Math.sin(t * 2 + seed) * .8; p.head = Math.sin(t * 1.3 + seed) * 1.4;
       const blinkPhase = (t + seed % 37 * .17) % 4.9;

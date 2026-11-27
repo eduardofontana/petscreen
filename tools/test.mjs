@@ -37,7 +37,7 @@ async function open(file, width = 1440, height = 1100) {
   }
   await delay(950);
 }
-async function check(name, fn) { const smokeNames = ['Local preview / automatic demo','Transparent overlay / local resources / no controls','Vector contact sheet / unique SVG ids','No JS exceptions / no external page requests']; if(process.argv.includes('--smoke') && !smokeNames.includes(name)) return; if(process.argv.includes('--props') && !name.startsWith('Props /') && !smokeNames.includes(name)) return; try { const detail = await fn(); results.push({ name, pass: true, detail }); console.log('PASS', name, detail === undefined ? '' : JSON.stringify(detail)); } catch (error) { results.push({ name, pass: false, error: error.message }); console.log('FAIL', name, error.message); } }
+async function check(name, fn) { if(process.argv.includes('--security') && !name.startsWith('Security /') && !['Local preview / automatic demo','Transparent overlay / local resources / no controls','Vector contact sheet / unique SVG ids','No JS exceptions / no external page requests'].includes(name))return; const smokeNames = ['Local preview / automatic demo','Transparent overlay / local resources / no controls','Vector contact sheet / unique SVG ids','No JS exceptions / no external page requests']; if(process.argv.includes('--smoke') && !smokeNames.includes(name)) return; if(process.argv.includes('--props') && !name.startsWith('Props /') && !smokeNames.includes(name)) return; if(process.argv.includes('--reactions') && !name.startsWith('Reactions /') && !name.startsWith('Props /') && !smokeNames.includes(name)) return; try { const detail = await fn(); results.push({ name, pass: true, detail }); console.log('PASS', name, detail === undefined ? '' : JSON.stringify(detail)); } catch (error) { results.push({ name, pass: false, error: error.message }); console.log('FAIL', name, error.message); } }
 async function screenshot(name) { const result = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); await writeFile(resolve(artifacts, name + '.png'), Buffer.from(result.data, 'base64')); }
 try {
   let tabs;
@@ -55,6 +55,70 @@ try {
   await open('preview.html');
   await check('Local preview / automatic demo', async () => { const data = await evaluate('({count: mascots.getAll().length, names: mascots.getAll().map(a=>a.username), protocol:location.protocol, parts:document.querySelectorAll("[data-part]").length,firstPropAt:mascots.props.nextAt})'); assert.equal(data.count, 1); assert.equal(await evaluate("mascots.spawn('Extra') === null"), true); assert.equal(data.protocol, 'file:'); assert.ok(data.parts > 20);assert.ok(data.firstPropAt>=15&&data.firstPropAt<=25); return data; });
   await screenshot('preview-desktop');
+  await check('Security / prototype keys in configuration, commands and states', async () => {
+    const data=await evaluate(`(() => {
+      mascots.pause();const a=mascots.getAll()[0];a.state='idle';a.stateUntil=Infinity;const failures=[];
+      for(const key of ['constructor','toString','__proto__','hasOwnProperty','prototype']){
+        try{mascots.setConfig(JSON.parse('{"'+key+'":1}'));}catch(e){failures.push({kind:'config',key,error:e.message});}
+        try{if(platformAdapter.command(a.username,key)!==false)failures.push({kind:'command',key,error:'accepted'});}catch(e){failures.push({kind:'command',key,error:e.message});}
+        try{if(a.setState(key,1)!==false)failures.push({kind:'state',key,error:'accepted'});}catch(e){failures.push({kind:'state',key,error:e.message});}
+        a.state='idle';a.animation.setState('idle');a.stateUntil=Infinity;
+      }return{failures,prototypeIntact:!Object.hasOwn(Object.prototype,'SHOW_NAMES')};
+    })()`);assert.deepEqual(data.failures,[]);assert.ok(data.prototypeIntact);return data;
+  });
+  await check('Security / XSS, CSS values, Unicode limits and queue saturation', async () => {
+    const data=await evaluate(`(() => {
+      mascots.clear();mascots.pause();mascots.setConfig({DEMO_MODE:false,ENABLE_PROPS:false,MAX_MASCOTS:1,CHAT_MAX_LENGTH:120,CHAT_QUEUE_LIMIT:5});
+      const name='<img src=x onerror="window.auditInjected=1">';const a=mascots.spawn(name,{color:'url(https://example.invalid/)',accessory:'<script>',personality:'__proto__'});a.state='idle';a.stateUntil=Infinity;a.animation.setState('idle');
+      const payload='<svg onload="window.auditInjected=1"></svg><script>window.auditInjected=1</script>';
+      mascots.say(name,payload);mascots.update(.02);
+      const safe=a.speechText.textContent===payload&&!window.auditInjected&&!a.element.querySelector('img,script,svg[onload]');
+      const css=!mascots.setColor(name,'url(https://example.invalid/)')&&!mascots.setAccessory(name,'<img>')&&!mascots.react(name,'<svg>');
+      for(let i=0;i<100;i++)mascots.say(name,'😊'.repeat(100000));
+      const queued=a.queue.length,unicode=a.queue.every(text=>Array.from(text).length===120&&!text.includes('�'));
+      const raw= MascotUtils.text('😊'.repeat(1000000),120);const bounded=Array.from(raw).length===120;
+      a.queue.length=0;mascots.update(10);const erased=!a.message&&!a.speechText.textContent&&!a.bubble.title&&a.bubbleMeasureText===null;
+      mascots.clear();const mapNames=['__proto__','constructor','toString'].every(n=>{const actor=mascots.spawn(n);const same=mascots.get(n)===actor;mascots.clear();return same;});
+      return{safe,css,queued,unicode,bounded,mapNames,erased};
+    })()`);assert.ok(data.safe&&data.css&&data.unicode&&data.bounded&&data.mapNames&&data.erased);assert.equal(data.queued,5);return data;
+  });
+  await check('Security / CSP blocks inline scripts, base changes and connections', async () => {
+    const data=await evaluate(`(async () => {
+      const violations=[],listen=e=>violations.push(e.effectiveDirective);window.addEventListener('securitypolicyviolation',listen);
+      const script=document.createElement('script');script.textContent='window.auditInlineExecuted=true';document.body.appendChild(script);script.remove();
+      const base=document.createElement('base');base.href='https://example.invalid/';document.head.appendChild(base);base.remove();
+      let connectionBlocked=false;try{await fetch('data:text/plain,blocked-connection');}catch{connectionBlocked=true;}
+      await new Promise(resolve=>setTimeout(resolve,40));window.removeEventListener('securitypolicyviolation',listen);
+      return{inlineBlocked:!window.auditInlineExecuted,baseBlocked:document.baseURI===location.href,connectionBlocked,violations};
+    })()`);assert.ok(data.inlineBlocked&&data.baseBlocked&&data.connectionBlocked);assert.ok(data.violations.some(v=>v.startsWith('script-src')));assert.ok(data.violations.includes('base-uri')&&data.violations.includes('connect-src'));return data;
+  });
+  await check('Security / destruction releases listeners, RAF and weak references', async () => {
+    async function listeners() {
+      const response=await call('Runtime.evaluate',{expression:`({visible:(getEventListeners(document).visibilitychange||[]).length,obsVisible:(getEventListeners(window).obsSourceVisibleChanged||[]).length,obsActive:(getEventListeners(window).obsSourceActiveChanged||[]).length,pagehide:(getEventListeners(window).pagehide||[]).length})`,returnByValue:true,includeCommandLineAPI:true});
+      if(response.exceptionDetails)throw Error(response.exceptionDetails.text);return response.result.value;
+    }
+    const before=await listeners();
+    const data=await evaluate(`(() => {
+      const stage=document.createElement('div');stage.style.cssText='position:absolute;left:-9999px;width:1920px;height:300px';document.body.appendChild(stage);
+      const originalRAF=window.requestAnimationFrame,originalCancel=window.cancelAnimationFrame,pending=new Set();window.auditWeakManagers=[];
+      window.requestAnimationFrame=callback=>{let id=originalRAF.call(window,time=>{pending.delete(id);callback(time);});pending.add(id);return id;};
+      window.cancelAnimationFrame=id=>{pending.delete(id);originalCancel.call(window,id);};let resurrection=false;
+      try{for(let i=0;i<30;i++){const manager=new MascotManager(stage,{DEMO_MODE:false,ENABLE_PROPS:false});manager.onPageHide=()=>manager.destroy();window.addEventListener('pagehide',manager.onPageHide,{once:true});manager.spawn('Temporary');window.auditWeakManagers.push(new WeakRef(manager));manager.destroy();manager.destroy();if(manager.spawn('After destroy')!==null)resurrection=true;}}finally{window.requestAnimationFrame=originalRAF;window.cancelAnimationFrame=originalCancel;stage.remove();}
+      return{pendingFrames:pending.size,resurrection};
+    })()`);
+    await delay(80);await call('HeapProfiler.collectGarbage');await delay(40);await call('HeapProfiler.collectGarbage');
+    const alive=await evaluate('auditWeakManagers.filter(ref=>ref.deref()).length');const after=await listeners();
+    assert.equal(data.pendingFrames,0);assert.equal(data.resurrection,false);assert.deepEqual(after,before);assert.equal(alive,0);return{...data,managersCollected:30-alive,before,after};
+  });
+  await check('Security / post-GC heap after 1200 mascot lifecycles', async () => {
+    await evaluate(`mascots.clear();mascots.pause();mascots.setConfig({DEMO_MODE:false,MAX_MASCOTS:20,ENABLE_PROPS:true,SHOW_NAMES:false,SHOW_REACTIONS:true});window.auditBatch=function(){for(let round=0;round<20;round++){for(let i=0;i<20;i++){const a=mascots.spawn('Heap '+i);mascots.react(a.username,'😈');mascots.say(a.username,'Teste de fila');}mascots.clear();}return{nodes:document.querySelectorAll('*').length,mascots:mascots.items.size,particles:mascots.particles.length,scheduled:mascots.scheduled.length};};auditBatch();`);
+    await delay(60);await call('HeapProfiler.collectGarbage');
+    const samples=[{...await call('Runtime.getHeapUsage'),...await evaluate('({nodes:document.querySelectorAll("*").length,mascots:mascots.items.size})')}];
+    for(let i=0;i<3;i++){const state=await evaluate('auditBatch()');await delay(60);await call('HeapProfiler.collectGarbage');samples.push({...await call('Runtime.getHeapUsage'),...state});}
+    const growth=samples.at(-1).usedSize-samples[0].usedSize;
+    assert.ok(samples.every(s=>s.nodes===samples[0].nodes&&s.mascots===0));assert.ok(samples.slice(1).every(s=>s.particles===0&&s.scheduled===0));assert.ok(growth<1024*1024,'post-GC growth above 1 MiB: '+growth);
+    return{cyclesMeasured:1200,warmupCycles:400,heapGrowthBytes:growth,samples};
+  });
   await check('Props / complete scenes, hand contacts, head support and both directions', async () => {
     const data = await evaluate(`(() => {
       mascots.clear();mascots.pause();mascots.setConfig({DEMO_MODE:false,MAX_MASCOTS:1,ENABLE_PROPS:true,ENABLE_SOCIAL_INTERACTIONS:false,MASCOT_SIZE:180});
@@ -125,8 +189,8 @@ try {
     })()`);assert.ok(data.invalid&&data.busy&&data.disabled&&data.panel);assert.notEqual(data.first,data.second);assert.ok(data.interval>=45&&data.interval<=90);return data;
   });
   await check('Props / visual snapshots', async () => {
-    for(const [type,age] of [['mug',2.6],['button',1.95],['pillow',4]]){
-      await evaluate(`mascots.setConfig({MASCOT_SIZE:180,ENABLE_PROPS:true});document.getElementById('size').value=180;document.getElementById('size').dispatchEvent(new Event('input'));document.getElementById('toast').classList.remove('visible');prepareProp('${type}');advanceProp(${age});`);await screenshot('prop-'+type);
+    for(const [type,age] of [['mug',3.3],['button',1.95],['pillow',4]]){
+      await evaluate(`mascots.setConfig({MASCOT_SIZE:180,ENABLE_PROPS:true});document.getElementById('size').value=180;document.getElementById('size').dispatchEvent(new Event('input'));document.getElementById('toast').classList.remove('visible');prepareProp('${type}');advanceProp(${age});`);await delay(220);await screenshot('prop-'+type);
     }
     await evaluate('mascots.clear();mascots.setConfig({MASCOT_SIZE:96});');return 'mug / button / pillow at 180 px';
   });
@@ -144,6 +208,51 @@ try {
     })()`);assert.equal(data.edges.length,6);assert.ok(data.hidden);
     await delay(160);assert.equal(await evaluate('mascots.time'),data.t);assert.equal(await evaluate('mascots.props.active.age'),data.age);
     await evaluate("window.dispatchEvent(new CustomEvent('obsSourceVisibleChanged',{detail:{visible:true}}));mascots.clear();");return data;
+  });
+  await check('Reactions / names hidden by default, reset, optional labels and preview buttons', async () => {
+    const data=await evaluate(`(() => {
+      const $=id=>document.getElementById(id);$('reset').click();mascots.pause();const a=mascots.get('Lucifer');
+      const hidden=!mascots.config.SHOW_NAMES&&!$('show-names').checked&&getComputedStyle(a.nameElement).display==='none';
+      $('show-names').checked=true;$('show-names').dispatchEvent(new Event('change'));const enabled=mascots.config.SHOW_NAMES&&getComputedStyle(a.nameElement).display!=='none';
+      $('reset').click();mascots.pause();const b=mascots.get('Lucifer');const reset=!mascots.config.SHOW_NAMES&&!$('show-names').checked&&getComputedStyle(b.nameElement).display==='none';
+      document.querySelector('[data-emoji="🙄"]').click();mascots.update(.25);const panel=b.reactions.active?.emoji==='🙄';
+      $('show-reactions').checked=false;$('show-reactions').dispatchEvent(new Event('change'));const disabled=!b.reactions.active&&b.reactions.element.hidden&&!mascots.react('Lucifer','😈');
+      $('reset').click();mascots.pause();return{hidden,enabled,reset,panel,disabled,enabledAgain:mascots.config.SHOW_REACTIONS&&$('show-reactions').checked};
+    })()`);assert.ok(Object.values(data).every(Boolean));return data;
+  });
+  await check('Reactions / API replacement, expiry, safe input, movement and cleanup', async () => {
+    const data=await evaluate(`(() => {
+      mascots.clear();mascots.pause();mascots.setConfig({DEMO_MODE:false,SHOW_NAMES:false,SHOW_REACTIONS:true,ENABLE_PROPS:true});
+      const a=mascots.spawn('Lucifer');a.state='walking';a.stateUntil=Infinity;a.animation.setState('walking');mascots.props.nextAt=mascots.time+9999;
+      const invalid=!mascots.react('missing','🙄')&&!mascots.react('Lucifer','<img src=x>')&&!mascots.react('Lucifer',null);
+      const element=a.reactions.element,count=document.querySelectorAll('*').length,emojis=[];
+      for(const emoji of MascotReaction.emojis){if(!mascots.react('Lucifer',emoji))throw Error('emoji '+emoji);mascots.update(.25);emojis.push(element.textContent);if(a.reactions.element!==element||document.querySelectorAll('*').length!==count)throw Error('reaction allocation');}
+      const walking=a.state==='walking';mascots.react('Lucifer','😈');mascots.update(.25);const from=a.x;a.direction*=-1;mascots.update(.25);const moved=a.x!==from;
+      const mirrored=getComputedStyle(element).transform.startsWith('matrix(-');mascots.update(1.8);const expired=!a.reactions.active&&element.hidden;
+      mascots.react('Lucifer','😂');mascots.remove('Lucifer');const removed=element.hidden&&!a.reactions.active;mascots.clear();const cleaned=!document.querySelector('.mascot-reaction');
+      return{invalid,emojis,walking,moved,mirrored,expired,removed,cleaned};
+    })()`);for(const key of ['invalid','walking','moved','expired','removed','cleaned'])assert.ok(data[key],key);assert.equal(data.mirrored,false);assert.equal(data.emojis.length,7);return data;
+  });
+  await check('Reactions / props cues, text coexistence, edges and small-stage hiding', async () => {
+    const data=await evaluate(`(() => {
+      const results=[];for(const size of [96,180])for(const direction of [1,-1])for(const [type,age,emoji] of [['mug',3.3,'🙄'],['button',1.95,'😈'],['pillow',3.2,'😴']]){
+        mascots.setConfig({MASCOT_SIZE:size,SHOW_REACTIONS:true});const a=prepareProp(type,direction,direction<0?mascots.bounds().max:mascots.bounds().min);advanceProp(age);
+        const r=a.reactions.element,box=r.getBoundingClientRect(),stage=mascots.stage.getBoundingClientRect();
+        if(a.reactions.active?.emoji!==emoji||r.hidden||box.left<stage.left||box.right>stage.right||box.top<stage.top||box.bottom>stage.bottom)throw Error('reaction position '+type+' '+size);
+        if(a.bubble.classList.contains('visible')){const b=a.bubble.getBoundingClientRect();if(box.left<b.right&&box.right>b.left&&box.top<b.bottom&&box.bottom>b.top)throw Error('overlap '+type);}
+        results.push({type,size,direction,emoji,bubble:a.bubble.classList.contains('visible')});
+        if(type==='button'){while(mascots.props.active?.phase!=='leaving')mascots.update(1/60);if(a.reactions.active?.emoji!=='😇')throw Error('innocent reaction');}
+        mascots.say('Lucifer','Prioridade');if(a.reactions.active?.source==='prop')throw Error('prop reaction not cancelled');
+      }
+      const a=prepareProp('mug');advanceProp(3.3);mascots.stage.style.height='60px';mascots.resize();a.reactions.show('😈','manual');mascots.update(.2);const smallHidden=a.reactions.element.hidden;mascots.stage.style.height='';mascots.resize();mascots.clear();
+      return{samples:results,smallHidden};
+    })()`);assert.equal(data.samples.length,12);assert.ok(data.smallHidden);assert.ok(data.samples.filter(r=>r.type!=='button').every(r=>r.bubble));return data;
+  });
+  await check('Reactions / simulation clock, hidden source, reduced motion and cooldown', async () => {
+    const start=await evaluate(`(() => {mascots.clear();mascots.setConfig({MASCOT_SIZE:96,SHOW_REACTIONS:true});const a=mascots.spawn('Lucifer');a.state='idle';a.stateUntil=Infinity;a.animation.setState('idle');mascots.props.nextAt=mascots.time+9999;mascots.react('Lucifer','💤');mascots.update(.3);mascots.pause();return{started:a.reactions.active.started,opacity:a.reactions.element.style.opacity,transform:a.reactions.element.style.transform};})()`);
+    await delay(240);const frozen=await evaluate(`(() => {const a=mascots.get('Lucifer');return{started:a.reactions.active.started,opacity:a.reactions.element.style.opacity,transform:a.reactions.element.style.transform};})()`);assert.deepEqual(frozen,start);
+    await evaluate("mascots.resume();window.dispatchEvent(new CustomEvent('obsSourceVisibleChanged',{detail:{visible:false}}));");await delay(180);assert.deepEqual(await evaluate(`(() => {const a=mascots.get('Lucifer');return{started:a.reactions.active.started,opacity:a.reactions.element.style.opacity,transform:a.reactions.element.style.transform};})()`),start);
+    const data=await evaluate(`(() => {window.dispatchEvent(new CustomEvent('obsSourceVisibleChanged',{detail:{visible:true}}));mascots.pause();const a=mascots.get('Lucifer');mascots.reducedMotion=true;a.reactions.clear();a.rig.render(SvgRig.rest(),0,1);a.reactions.show('😂','manual');mascots.time+=.3;a.reactions.render();const transform=a.reactions.element.style.transform;mascots.time+=.3;a.reactions.render();const noRise=transform===a.reactions.element.style.transform;a.reactions.clear();a.reactions.readyAt=0;const first=a.reactions.show('❓','behavior');a.reactions.clear();const cooldown=!a.reactions.show('😂','behavior');a.reactions.readyAt=mascots.time;const ready=a.reactions.show('😂','behavior');mascots.reducedMotion=false;mascots.clear();return{noRise,first,cooldown,ready};})()`);assert.ok(Object.values(data).every(Boolean));return{paused:true,hidden:true,...data};
   });
   await check('Public API / validation / limits / safe text', async () => {
     const result = await evaluate(`(() => {
@@ -223,9 +332,9 @@ try {
     }
     assert.deepEqual(metrics.map(m=>m.count),[1,5,20,50]); return metrics;
   });
-  if (!process.argv.includes('--smoke') && !process.argv.includes('--props')) await screenshot('overlay-50');
+  if (!process.argv.includes('--smoke') && !process.argv.includes('--props') && !process.argv.includes('--reactions') && !process.argv.includes('--security')) await screenshot('overlay-50');
   await check('Crowded names do not overlap / speech stays inside stage', async () => {
-    const result=await evaluate(`(() => {mascots.pause();for(const a of mascots.getAll()){a.state='idle';a.stateUntil=Infinity;a.z=0;a.grounded=true;a.render();mascots.say(a.username,'😊'.repeat(120));}mascots.update(.02);const stage=mascots.stage.getBoundingClientRect();const names=[...document.querySelectorAll('.mascot-name')].filter(e=>getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());let overlaps=0;for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){const a=names[i],b=names[j];if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)overlaps++;}const bubbles=[...document.querySelectorAll('.speech-bubble.visible')].map(e=>e.getBoundingClientRect());return{names:names.length,overlaps,bubbles:bubbles.length,inside:bubbles.every(b=>b.left>=stage.left&&b.right<=stage.right&&b.top>=stage.top&&b.bottom<=stage.bottom)};})()`);assert.equal(result.overlaps,0);assert.ok(result.names>0&&result.inside&&result.bubbles>0);return result;
+    const result=await evaluate(`(() => {mascots.pause();mascots.setConfig({SHOW_NAMES:true});for(const a of mascots.getAll()){a.state='idle';a.stateUntil=Infinity;a.z=0;a.grounded=true;a.render();mascots.say(a.username,'😊'.repeat(120));}mascots.update(.02);const stage=mascots.stage.getBoundingClientRect();const names=[...document.querySelectorAll('.mascot-name')].filter(e=>getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());let overlaps=0;for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){const a=names[i],b=names[j];if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)overlaps++;}const bubbles=[...document.querySelectorAll('.speech-bubble.visible')].map(e=>e.getBoundingClientRect());return{names:names.length,overlaps,bubbles:bubbles.length,inside:bubbles.every(b=>b.left>=stage.left&&b.right<=stage.right&&b.top>=stage.top&&b.bottom<=stage.bottom)};})()`);assert.equal(result.overlaps,0);assert.ok(result.names>0&&result.inside&&result.bubbles>0);return result;
   });
   await check('Repeated creation / removal releases DOM and particles', async () => {const data=await evaluate(`(() => {mascots.clear();const before=document.querySelectorAll('*').length;for(let j=0;j<20;j++){for(let i=0;i<50;i++)mascots.spawn('Cycle '+i);mascots.clear();}return{before,after:document.querySelectorAll('*').length,count:mascots.items.size,scheduled:mascots.scheduled.length,particles:mascots.particles.length};})()`);assert.equal(data.before,data.after);assert.equal(data.count+data.scheduled+data.particles,0);return data;});
   await check('Demo disabled starts empty (fresh manager)', async () => {assert.equal(await evaluate(`(() => {mascots.destroy();window.CONFIG.DEMO_MODE=false;const s=document.createElement('script');s.src='app.js';document.body.append(s);return true;})()`),true);await delay(150);assert.equal(await evaluate('mascots.getAll().length'),0);});
@@ -241,7 +350,7 @@ try {
 } catch (error) { results.push({name:'test runner',pass:false,error:error.stack});console.error(error); }
 finally {
   const report={date:new Date().toISOString(),browser:'Chrome headless (local file://)',results,errors};
-  await writeFile(resolve(artifacts,process.argv.includes('--smoke')?'smoke-results.json':process.argv.includes('--props')?'props-results.json':'results.json'),JSON.stringify(report,null,2));
+  await writeFile(resolve(artifacts,process.argv.includes('--smoke')?'smoke-results.json':process.argv.includes('--props')?'props-results.json':process.argv.includes('--reactions')?'reactions-results.json':process.argv.includes('--security')?'security-results.json':'results.json'),JSON.stringify(report,null,2));
   if(socket?.readyState===WebSocket.OPEN){try{await call('Browser.close');}catch{}socket.close();}
   browser.kill();
   if(results.some(r=>!r.pass))process.exitCode=1;

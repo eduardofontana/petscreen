@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-27T00:19:01.267Z",
+  "browser": "Chrome headless (local file://)",
+  "results": [
+    {
+      "name": "Local preview / automatic demo",
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "names": [
+          "Lucifer"
+        ],
+        "protocol": "file:",
+        "parts": 42,
+        "firstPropAt": 18.57249098395611
+      }
+    },
+    {
+      "name": "Security / prototype keys in configuration, commands and states",
+      "pass": true,
+      "detail": {
+        "failures": [],
+        "prototypeIntact": true
+      }
+    },
+    {
+      "name": "Security / XSS, CSS values, Unicode limits and queue saturation",
+      "pass": true,
+      "detail": {
+        "safe": true,
+        "css": true,
+        "queued": 5,
+        "unicode": true,
+        "bounded": true,
+        "mapNames": true,
+        "erased": true
+      }
+    },
+    {
+      "name": "Security / CSP blocks inline scripts, base changes and connections",
+      "pass": true,
+      "detail": {
+        "inlineBlocked": true,
+        "baseBlocked": true,
+        "connectionBlocked": true,
+        "violations": [
+          "script-src-elem",
+          "base-uri",
+          "base-uri",
+          "connect-src"
+        ]
+      }
+    },
+    {
+      "name": "Security / destruction releases listeners, RAF and weak references",
+      "pass": true,
+      "detail": {
+        "pendingFrames": 0,
+        "resurrection": false,
+        "managersCollected": 30,
+        "before": {
+          "visible": 1,
+          "obsVisible": 1,
+          "obsActive": 1,
+          "pagehide": 1
+        },
+        "after": {
+          "visible": 1,
+          "obsVisible": 1,
+          "obsActive": 1,
+          "pagehide": 1
+        }
+      }
+    },
+    {
+      "name": "Security / post-GC heap after 1200 mascot lifecycles",
+      "pass": true,
+      "detail": {
+        "cyclesMeasured": 1200,
+        "warmupCycles": 400,
+        "heapGrowthBytes": 84140,
+        "samples": [
+          {
+            "usedSize": 1403752,
+            "totalSize": 2494464,
+            "embedderHeapUsedSize": 1671704,
+            "backingStorageSize": 83268,
+            "nodes": 345,
+            "mascots": 0
+          },
+          {
+            "usedSize": 1488140,
+            "totalSize": 2494464,
+            "embedderHeapUsedSize": 1671056,
+            "backingStorageSize": 83268,
+            "nodes": 345,
+            "mascots": 0,
+            "particles": 0,
+            "scheduled": 0
+          },
+          {
+            "usedSize": 1487640,
+            "totalSize": 2232320,
+            "embedderHeapUsedSize": 1454328,
+            "backingStorageSize": 83268,
+            "nodes": 345,
+            "mascots": 0,
+            "particles": 0,
+            "scheduled": 0
+          },
+          {
+            "usedSize": 1487892,
+            "totalSize": 2232320,
+            "embedderHeapUsedSize": 1454704,
+            "backingStorageSize": 83268,
+            "nodes": 345,
+            "mascots": 0,
+            "particles": 0,
+            "scheduled": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Transparent overlay / local resources / no controls",
+      "pass": true,
+      "detail": {
+        "background": "rgba(0, 0, 0, 0)",
+        "count": 1,
+        "controls": 0,
+        "overflow": false
+      }
+    },
+    {
+      "name": "Vector contact sheet / unique SVG ids",
+      "pass": true,
+      "detail": {
+        "rows": 14,
+        "poses": 92,
+        "unique": true
+      }
+    },
+    {
+      "name": "No JS exceptions / no external page requests",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "external": []
+      }
+    }
+  ],
+  "errors": []
+}

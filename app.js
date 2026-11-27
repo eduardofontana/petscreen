@@ -25,5 +25,6 @@
     if (list.length) m.say(list[Math.floor(Math.random() * list.length)].username, phrases[Math.floor(Math.random() * phrases.length)]);
   };
   if (m.config.DEMO_MODE) m.startDemo();
-  window.addEventListener('pagehide', () => m.destroy(), { once: true });
+  m.onPageHide = () => m.destroy();
+  window.addEventListener('pagehide', m.onPageHide, { once: true });
 }());

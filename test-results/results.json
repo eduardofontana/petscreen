@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-26T23:21:21.040Z",
+  "date": "2026-11-27T00:17:45.526Z",
   "browser": "Chrome headless (local file://)",
   "results": [
     {
@@ -11,7 +11,114 @@
           "Lucifer"
         ],
         "protocol": "file:",
-        "parts": 42
+        "parts": 42,
+        "firstPropAt": 23.159610533139666
+      }
+    },
+    {
+      "name": "Security / prototype keys in configuration, commands and states",
+      "pass": true,
+      "detail": {
+        "failures": [],
+        "prototypeIntact": true
+      }
+    },
+    {
+      "name": "Security / XSS, CSS values, Unicode limits and queue saturation",
+      "pass": true,
+      "detail": {
+        "safe": true,
+        "css": true,
+        "queued": 5,
+        "unicode": true,
+        "bounded": true,
+        "mapNames": true,
+        "erased": true
+      }
+    },
+    {
+      "name": "Security / CSP blocks inline scripts, base changes and connections",
+      "pass": true,
+      "detail": {
+        "inlineBlocked": true,
+        "baseBlocked": true,
+        "connectionBlocked": true,
+        "violations": [
+          "script-src-elem",
+          "base-uri",
+          "base-uri",
+          "connect-src"
+        ]
+      }
+    },
+    {
+      "name": "Security / destruction releases listeners, RAF and weak references",
+      "pass": true,
+      "detail": {
+        "pendingFrames": 0,
+        "resurrection": false,
+        "managersCollected": 30,
+        "before": {
+          "visible": 1,
+          "obsVisible": 1,
+          "obsActive": 1,
+          "pagehide": 1
+        },
+        "after": {
+          "visible": 1,
+          "obsVisible": 1,
+          "obsActive": 1,
+          "pagehide": 1
+        }
+      }
+    },
+    {
+      "name": "Security / post-GC heap after 1200 mascot lifecycles",
+      "pass": true,
+      "detail": {
+        "cyclesMeasured": 1200,
+        "warmupCycles": 400,
+        "heapGrowthBytes": 84140,
+        "samples": [
+          {
+            "usedSize": 1403740,
+            "totalSize": 2756608,
+            "embedderHeapUsedSize": 1673104,
+            "backingStorageSize": 82883,
+            "nodes": 345,
+            "mascots": 0
+          },
+          {
+            "usedSize": 1488116,
+            "totalSize": 2232320,
+            "embedderHeapUsedSize": 1671784,
+            "backingStorageSize": 82883,
+            "nodes": 345,
+            "mascots": 0,
+            "particles": 0,
+            "scheduled": 0
+          },
+          {
+            "usedSize": 1487688,
+            "totalSize": 2232320,
+            "embedderHeapUsedSize": 1601696,
+            "backingStorageSize": 82883,
+            "nodes": 345,
+            "mascots": 0,
+            "particles": 0,
+            "scheduled": 0
+          },
+          {
+            "usedSize": 1487880,
+            "totalSize": 1970176,
+            "embedderHeapUsedSize": 1452464,
+            "backingStorageSize": 82883,
+            "nodes": 345,
+            "mascots": 0,
+            "particles": 0,
+            "scheduled": 0
+          }
+        ]
       }
     },
     {
@@ -21,7 +128,7 @@
         {
           "type": "mug",
           "direction": 1,
-          "frames": 516,
+          "frames": 502,
           "held": 198,
           "contactPx": 0.007,
           "supportPx": 0.002,
@@ -30,25 +137,25 @@
         {
           "type": "button",
           "direction": 1,
-          "frames": 521,
+          "frames": 431,
           "held": 0,
           "contactPx": 0,
-          "supportPx": 0.002,
+          "supportPx": 0.006,
           "speech": true
         },
         {
           "type": "pillow",
           "direction": 1,
-          "frames": 764,
+          "frames": 755,
           "held": 0,
           "contactPx": 0,
-          "supportPx": 0.004,
+          "supportPx": 0.003,
           "speech": true
         },
         {
           "type": "mug",
           "direction": -1,
-          "frames": 513,
+          "frames": 483,
           "held": 198,
           "contactPx": 0.007,
           "supportPx": 0.002,
@@ -57,19 +164,19 @@
         {
           "type": "button",
           "direction": -1,
-          "frames": 475,
+          "frames": 428,
           "held": 0,
           "contactPx": 0,
-          "supportPx": 0.002,
+          "supportPx": 0.005,
           "speech": true
         },
         {
           "type": "pillow",
           "direction": -1,
-          "frames": 756,
+          "frames": 778,
           "held": 0,
           "contactPx": 0,
-          "supportPx": 0.005,
+          "supportPx": 0.004,
           "speech": true
         }
       ]
@@ -90,8 +197,8 @@
         "resized": true,
         "smallCancelled": true,
         "rejected": true,
-        "before": 330,
-        "after": 330
+        "before": 345,
+        "after": 345
       }
     },
     {
@@ -100,9 +207,9 @@
       "detail": {
         "invalid": true,
         "busy": true,
-        "first": "pillow",
-        "second": "button",
-        "interval": 60.35438458065437,
+        "first": "button",
+        "second": "mug",
+        "interval": 56.690525480899566,
         "disabled": true,
         "panel": true
       }
@@ -149,8 +256,147 @@
           }
         ],
         "hidden": true,
-        "t": 281.0999333334064,
+        "t": 262.1698666667568,
         "age": 4.0166666666630135
+      }
+    },
+    {
+      "name": "Reactions / names hidden by default, reset, optional labels and preview buttons",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "enabled": true,
+        "reset": true,
+        "panel": true,
+        "disabled": true,
+        "enabledAgain": true
+      }
+    },
+    {
+      "name": "Reactions / API replacement, expiry, safe input, movement and cleanup",
+      "pass": true,
+      "detail": {
+        "invalid": true,
+        "emojis": [
+          "🙄",
+          "😈",
+          "😇",
+          "😴",
+          "💤",
+          "❓",
+          "😂"
+        ],
+        "walking": true,
+        "moved": true,
+        "mirrored": false,
+        "expired": true,
+        "removed": true,
+        "cleaned": true
+      }
+    },
+    {
+      "name": "Reactions / props cues, text coexistence, edges and small-stage hiding",
+      "pass": true,
+      "detail": {
+        "samples": [
+          {
+            "type": "mug",
+            "size": 96,
+            "direction": 1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 96,
+            "direction": 1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 96,
+            "direction": 1,
+            "emoji": "😴",
+            "bubble": true
+          },
+          {
+            "type": "mug",
+            "size": 96,
+            "direction": -1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 96,
+            "direction": -1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 96,
+            "direction": -1,
+            "emoji": "😴",
+            "bubble": true
+          },
+          {
+            "type": "mug",
+            "size": 180,
+            "direction": 1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 180,
+            "direction": 1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 180,
+            "direction": 1,
+            "emoji": "😴",
+            "bubble": true
+          },
+          {
+            "type": "mug",
+            "size": 180,
+            "direction": -1,
+            "emoji": "🙄",
+            "bubble": true
+          },
+          {
+            "type": "button",
+            "size": 180,
+            "direction": -1,
+            "emoji": "😈",
+            "bubble": false
+          },
+          {
+            "type": "pillow",
+            "size": 180,
+            "direction": -1,
+            "emoji": "😴",
+            "bubble": true
+          }
+        ],
+        "smallHidden": true
+      }
+    },
+    {
+      "name": "Reactions / simulation clock, hidden source, reduced motion and cooldown",
+      "pass": true,
+      "detail": {
+        "paused": true,
+        "hidden": true,
+        "noRise": true,
+        "first": true,
+        "cooldown": true,
+        "ready": true
       }
     },
     {
@@ -184,7 +430,7 @@
         "moved": true,
         "maxZ": 49.83333333333331,
         "landed": true,
-        "flightZ": 73.14362451017627,
+        "flightZ": 73.32775276917364,
         "flightLanded": true,
         "slept": true,
         "woke": true,
@@ -198,12 +444,11 @@
         "spawning",
         "walking",
         "sitting",
-        "dancing",
-        "idle",
+        "running",
         "confused",
         "jumping",
-        "sleeping",
-        "running"
+        "idle",
+        "dancing"
       ]
     },
     {
@@ -270,25 +515,25 @@
         {
           "count": 1,
           "fps": 60,
-          "nodes": 85,
+          "nodes": 88,
           "heap": 10000000
         },
         {
           "count": 5,
           "fps": 60,
-          "nodes": 349,
+          "nodes": 356,
           "heap": 10000000
         },
         {
           "count": 20,
           "fps": 60,
-          "nodes": 1339,
+          "nodes": 1361,
           "heap": 10000000
         },
         {
           "count": 50,
-          "fps": 54,
-          "nodes": 3319,
+          "fps": 46,
+          "nodes": 3371,
           "heap": 10000000
         }
       ]
@@ -297,7 +542,7 @@
       "name": "Crowded names do not overlap / speech stays inside stage",
       "pass": true,
       "detail": {
-        "names": 22,
+        "names": 23,
         "overlaps": 0,
         "bubbles": 5,
         "inside": true
@@ -307,8 +552,8 @@
       "name": "Repeated creation / removal releases DOM and particles",
       "pass": true,
       "detail": {
-        "before": 19,
-        "after": 19,
+        "before": 21,
+        "after": 21,
         "count": 0,
         "scheduled": 0,
         "particles": 0
